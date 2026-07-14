@@ -3,24 +3,24 @@ parameters={"a": 0.0310302,
     "c": 0.01,
     "eta": 0.05,
     "epsilon": 0.025,
-    "lambda_0": 0,
+    "lambda0": 0,
     "delta": 0.2,
-    "delta_2": 0.05,
+    "delta2": 0.05,
     "mu": 0.19,
-    "mu_2": 1}
+    "mu2": 1}
 
 var=['u','v','w','z']
 
-diffmatrix=[['delta*lambda_0 + delta_2**2*(1 - lambda_0)', 0, 0, 0],
+diffmatrix=[['delta*lambda0 + delta2**2*(1 - lambda0)', 0, 0, 0],
             [0, 1, 0, 0],
-            [0, 0, 'delta*lambda_0*mu + delta_2**2*mu_2*(1 - lambda_0)', 0],
-            [0, 0, 0, 'lambda_0*mu + mu_2*(1 - lambda_0)']]
+            [0, 0, 'delta*lambda0*mu + delta2**2*mu2*(1 - lambda0)', 0],
+            [0, 0, 0, 'lambda0*mu + mu2*(1 - lambda0)']]
 
 kinetics=[
-    "lambda_0*(epsilon*(-u + w) + eta*(a + u**2*v - u*(b + 1))) + (1 - lambda_0)*(c*(-u + w) + eta*(a + u**2*v - u*(b + 1)))",
-    "lambda_0*(epsilon*(-v + z) + eta*(b*u - u**2*v)) + (1 - lambda_0)*(c*(-v + z) + eta*(b*u - u**2*v))",
-    "lambda_0*(epsilon*(u - w) + eta*(a + w**2*z - w*(b + 1))) + (1 - lambda_0)*(c*(u - w) + eta*(a + w**2*z - w*(b + 1)))",
-    "lambda_0*(epsilon*(v - z) + eta*(b*w - w**2*z)) + (1 - lambda_0)*(c*(v - z) + eta*(b*w - w**2*z))"
+    "lambda0*(epsilon*(-u + w) + eta*(a + u**2*v - u*(b + 1))) + (1 - lambda0)*(c*(-u + w) + eta*(a + u**2*v - u*(b + 1)))",
+    "lambda0*(epsilon*(-v + z) + eta*(b*u - u**2*v)) + (1 - lambda0)*(c*(-v + z) + eta*(b*u - u**2*v))",
+    "lambda0*(epsilon*(u - w) + eta*(a + w**2*z - w*(b + 1))) + (1 - lambda0)*(c*(u - w) + eta*(a + w**2*z - w*(b + 1)))",
+    "lambda0*(epsilon*(v - z) + eta*(b*w - w**2*z)) + (1 - lambda0)*(c*(v - z) + eta*(b*w - w**2*z))"
 ]
 
 tol=1e-7
@@ -59,9 +59,9 @@ lines_to_search={'b':1.00311}
 
 plot3d='y'
 
-parameters_on_axes3=['b','lambda_0','a']
+parameters_on_axes3=['b','lambda0','a']
 
-name_of_extra_parameter=''
+name_of_extra_parameter='\lambda_0'
 
 extrainterval=[0,1]
 

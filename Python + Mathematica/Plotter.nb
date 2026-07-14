@@ -3,17 +3,17 @@
 (*** Wolfram Notebook File ***)
 (* http://www.wolfram.com/nb *)
 
-(* CreatedBy='Mathematica 12.2' *)
+(* CreatedBy='Wolfram 15.0' *)
 
 (*CacheID: 234*)
 (* Internal cache information:
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[    314356,       6936]
-NotebookOptionsPosition[    309646,       6852]
-NotebookOutlinePosition[    310173,       6871]
-CellTagsIndexPosition[    310130,       6868]
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    294766,       6436]
+NotebookOptionsPosition[    290529,       6360]
+NotebookOutlinePosition[    291053,       6379]
+CellTagsIndexPosition[    291010,       6376]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -36,268 +36,8 @@ Mathematica\
 Cell[BoxData[
  RowBox[{"Quiet", "@", 
   RowBox[{"Remove", "[", "\"\<Global`*\>\"", "]"}]}]], "Input",
+ CellChangeTimes->{{3.993028730962349*^9, 3.993028732032345*^9}},
  CellLabel->"In[1]:=",ExpressionUUID->"2932a2ed-eea1-4963-8632-1e3547b3c238"]
-}, Closed]],
-
-Cell[CellGroupData[{
-
-Cell["Auxiliary Functions", "Title",
- CellChangeTimes->{{3.8462929118646145`*^9, 3.846292914883447*^9}, 
-   3.846296551105155*^9, 3.850457702086286*^9, {3.8968896288750563`*^9, 
-   3.8968896291470537`*^9}},ExpressionUUID->"656e802e-4c40-491b-94a5-\
-e18c034cec54"],
-
-Cell[TextData[{
- "This section defines some auxiliary functions used to read ",
- Cell[BoxData[
-  FormBox[
-   StyleBox[
-    RowBox[{"L", 
-     StyleBox[
-      AdjustmentBox["A",
-       BoxBaselineShift->-0.4,
-       BoxMargins->{{-0.5, -0.3}, {0, 0}}],
-      FontSize->Smaller], "T", 
-     AdjustmentBox["E",
-      BoxBaselineShift->0.5,
-      BoxMargins->{{-0.3, 0}, {0, 0}}], "X"}],
-    SingleLetterItalics->False], TraditionalForm]],ExpressionUUID->
-  "7c804fc6-9d77-477f-b610-da2b2aaaec06"],
- " input into Mathematica"
-}], "Text",
- CellChangeTimes->{{3.8741446338101244`*^9, 
-  3.874144661517753*^9}},ExpressionUUID->"333e06fd-bda8-481a-a7ae-\
-e2bc0b510fa7"],
-
-Cell[BoxData[{
- RowBox[{
-  RowBox[{"FormattingStrings", "[", "string_", "]"}], ":=", 
-  RowBox[{"Block", "[", 
-   RowBox[{
-    RowBox[{"{", "}"}], ",", "\[IndentingNewLine]", 
-    RowBox[{
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"string", ",", 
-        RowBox[{"\"\<+ \>\"", "->", "\"\<+\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\< +\>\"", "->", "\"\<+\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<- \>\"", "->", "\"\<-\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\< -\>\"", "->", "\"\<-\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<\\\\cdot \>\"", "->", "\"\<\\\\cdot\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\< \\\\cdot\>\"", "->", "\"\<\\\\cdot\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\< \>\"", "->", "\"\<\\\\times\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<\\\\cdot\>\"", "->", "\"\<\\\\times\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<\\\\times\>\"", "->", "\"\< \\\\times \>\""}]}], "]"}]}],
-      ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<\\\\mu_{NF}\>\"", "->", "\"\<{muNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<phiNF\>\"", "->", "\"\<{phiNF}\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<psiNF\>\"", "->", "\"\<{psiNF}\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W02NF\>\"", "->", "\"\<{WzerotwoNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W22NF\>\"", "->", "\"\<{WtwotwoNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W13NF\>\"", "->", "\"\<{WonethreeNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W33NF\>\"", "->", "\"\<{WthreethreeNF}\>\""}]}], "]"}]}],
-      ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W04NF\>\"", "->", "\"\<{WzerofourNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W24NF\>\"", "->", "\"\<{WtwofourNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"ToExpression", "[", 
-       RowBox[{"auxiliarystring", ",", "TeXForm"}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"Return", "[", "auxiliarystring", "]"}]}]}], 
-   "\[IndentingNewLine]", "]"}]}], "\[IndentingNewLine]", 
- RowBox[{
-  RowBox[{"FormattingStringsCommaSplit", "[", "string_", "]"}], ":=", 
-  RowBox[{"Block", "[", 
-   RowBox[{
-    RowBox[{"{", "}"}], ",", "\[IndentingNewLine]", 
-    RowBox[{
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"string", ",", 
-        RowBox[{"\"\<+ \>\"", "->", "\"\<+\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\< +\>\"", "->", "\"\<+\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<- \>\"", "->", "\"\<-\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\< -\>\"", "->", "\"\<-\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<\\\\cdot \>\"", "->", "\"\<\\\\cdot\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\< \\\\cdot\>\"", "->", "\"\<\\\\cdot\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\< \>\"", "->", "\"\<\\\\times\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<\\\\cdot\>\"", "->", "\"\<\\\\times\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<\\\\times\>\"", "->", "\"\< \\\\times \>\""}]}], "]"}]}],
-      ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<\\\\mu_{NF}\>\"", "->", "\"\<{muNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<phiNF\>\"", "->", "\"\<{phiNF}\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<psiNF\>\"", "->", "\"\<{psiNF}\>\""}]}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W02NF\>\"", "->", "\"\<{WzerotwoNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W22NF\>\"", "->", "\"\<{WtwotwoNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W13NF\>\"", "->", "\"\<{WonethreeNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W33NF\>\"", "->", "\"\<{WthreethreeNF}\>\""}]}], "]"}]}],
-      ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W04NF\>\"", "->", "\"\<{WzerofourNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringReplace", "[", 
-       RowBox[{"auxiliarystring", ",", 
-        RowBox[{"\"\<W24NF\>\"", "->", "\"\<{WtwofourNF}\>\""}]}], "]"}]}], 
-     ";", "\[IndentingNewLine]", 
-     RowBox[{"auxiliarystring", "=", 
-      RowBox[{"StringSplit", "[", 
-       RowBox[{"auxiliarystring", ",", "\"\<,\>\""}], "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{"Return", "[", "auxiliarystring", "]"}]}]}], 
-   "\[IndentingNewLine]", "]"}]}]}], "Input",
- CellChangeTimes->{{3.8462929289791536`*^9, 3.846292952437869*^9}, {
-   3.8462930896506367`*^9, 3.84629330221982*^9}, {3.846293336538272*^9, 
-   3.8462933425357523`*^9}, 3.8462933760532537`*^9, {3.846293453160466*^9, 
-   3.846293559393343*^9}, {3.8462935989196525`*^9, 3.846293810290836*^9}, {
-   3.8462938425426903`*^9, 3.846293852761169*^9}, {3.8462939461671457`*^9, 
-   3.84629395018258*^9}, {3.846294030504323*^9, 3.8462940314091444`*^9}, {
-   3.846294104855338*^9, 3.8462941340561934`*^9}, {3.8462941736313252`*^9, 
-   3.846294209174167*^9}, {3.8462944743315964`*^9, 3.8462944972246456`*^9}, {
-   3.84629463065096*^9, 3.846294708338766*^9}, {3.846294752225127*^9, 
-   3.846294752411974*^9}, {3.8462947946479063`*^9, 3.8462948993657904`*^9}, {
-   3.8462949366926966`*^9, 3.846294946270363*^9}, {3.846294999135788*^9, 
-   3.8462951142519355`*^9}, {3.8462951506655817`*^9, 
-   3.8462951508601923`*^9}, {3.8462953782561207`*^9, 3.8462953793313*^9}, {
-   3.8462955142684917`*^9, 3.846295527836093*^9}, {3.846295718993743*^9, 
-   3.846295793377288*^9}, {3.8462965439004564`*^9, 3.8462965641154814`*^9}, {
-   3.8462976093055906`*^9, 3.846297781039149*^9}, 3.8462979971891747`*^9, {
-   3.8479894694931974`*^9, 3.84798947690432*^9}, {3.8479910972215157`*^9, 
-   3.847991097225444*^9}, {3.851719056450363*^9, 3.8517190565672235`*^9}, {
-   3.8581161616292276`*^9, 3.8581161976945066`*^9}, {3.896880428155857*^9, 
-   3.8968804294755836`*^9}, {3.924976367903838*^9, 3.924976474845804*^9}, {
-   3.924977142450833*^9, 3.92497716045418*^9}, {3.9250209048444653`*^9, 
-   3.925020946108176*^9}, {3.9250211977480364`*^9, 3.925021233896323*^9}, {
-   3.9250215683326955`*^9, 3.9250216370595007`*^9}},
- CellLabel->"In[2]:=",ExpressionUUID->"165428b9-478f-4fca-b265-766d7de2d9aa"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -318,13 +58,10 @@ steady-state\
   3.874144764477979*^9}},ExpressionUUID->"603c7a43-6c76-4990-b1b0-\
 a51d7a961bc4"],
 
-Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{"SetDirectory", "[", 
-   RowBox[{"NotebookDirectory", "[", "]"}], "]"}], 
-  ";"}], "\[IndentingNewLine]", 
+   RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"eqbool", "=", "1"}], ";"}], "\[IndentingNewLine]", 
  RowBox[{"If", "[", 
@@ -352,10 +89,9 @@ Cell[BoxData[{
         RowBox[{"Row", "[", 
          RowBox[{
          "{", "\"\<The file 'Kinetics.txt' was not found. Run the Python \
-script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}], "]"}], 
-    ";", "\[IndentingNewLine]", 
-    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", 
-  "]"}], "\[IndentingNewLine]", 
+script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}], "]"}], ";",
+     "\[IndentingNewLine]", 
+    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"kinetics", "=", 
    RowBox[{"Range", "[", "nvar", "]"}]}], ";"}], "\[IndentingNewLine]", 
@@ -372,19 +108,13 @@ script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}], "]"}],
      RowBox[{
       RowBox[{"kinetics", "[", 
        RowBox[{"[", "varnum", "]"}], "]"}], "=", 
-      RowBox[{"ReadLine", "[", "\"\<Kinetics.txt\>\"", "]"}]}], ";", 
-     "\[IndentingNewLine]", 
-     RowBox[{
-      RowBox[{"kinetics", "[", 
-       RowBox[{"[", "varnum", "]"}], "]"}], "=", 
-      RowBox[{"FormattingStrings", "[", 
-       RowBox[{"kinetics", "[", 
-        RowBox[{"[", "varnum", "]"}], "]"}], "]"}]}], ";", 
+      RowBox[{"ToExpression", "[", 
+       RowBox[{"ReadLine", "[", "\"\<Kinetics.txt\>\"", "]"}], "]"}]}], ";", 
      "\[IndentingNewLine]", 
      RowBox[{"If", "[", 
       RowBox[{
-       RowBox[{"FileExistsQ", "[", "\"\<List of variables.txt\>\"", "]"}], 
-       ",", "\[IndentingNewLine]", 
+       RowBox[{"FileExistsQ", "[", "\"\<List of variables.txt\>\"", "]"}], ",",
+        "\[IndentingNewLine]", 
        RowBox[{
         RowBox[{
          RowBox[{"var", "[", 
@@ -412,16 +142,13 @@ the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
       RowBox[{"var", "[", 
        RowBox[{"[", "varnum", "]"}], "]"}], "=", 
       RowBox[{"ToExpression", "[", 
-       RowBox[{
-        RowBox[{"var", "[", 
-         RowBox[{"[", "varnum", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], 
-     ";"}]}], "\[IndentingNewLine]", "]"}], ";"}], "\[IndentingNewLine]", 
+       RowBox[{"var", "[", 
+        RowBox[{"[", "varnum", "]"}], "]"}], "]"}]}], ";"}]}], 
+   "\[IndentingNewLine]", "]"}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
-  RowBox[{"Close", "[", "\"\<Kinetics.txt\>\"", "]"}], 
-  ";"}], "\[IndentingNewLine]", 
+  RowBox[{"Close", "[", "\"\<Kinetics.txt\>\"", "]"}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
-  RowBox[{"Close", "[", "\"\<List of variables.txt\>\"", "]"}], 
-  ";"}], "\[IndentingNewLine]", 
+  RowBox[{"Close", "[", "\"\<List of variables.txt\>\"", "]"}], ";"}], "\[IndentingNewLine]", 
  RowBox[{"If", "[", 
   RowBox[{
    RowBox[{"eqbool", "==", "1"}], ",", "\[IndentingNewLine]", 
@@ -450,9 +177,10 @@ the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
             RowBox[{"{", 
              RowBox[{"\"\<Your system has \>\"", " ", "<>", " ", 
               RowBox[{"ToString", "[", 
-               RowBox[{"Length", "[", "eqs", "]"}], "]"}], " ", "<>", " ", 
-              "\"\< equilibria\>\""}], "}"}], "]"}], ",", "\"\<Output\>\""}], 
-          "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
+               RowBox[{"Length", "[", "eqs", "]"}], "]"}], " ", "<>", 
+              " ", "\"\< equilibria\>\""}], "}"}], "]"}], 
+           ",", "\"\<Output\>\""}], "]"}]}], "]"}], ";", 
+       "\[IndentingNewLine]", 
        RowBox[{"For", "[", 
         RowBox[{
          RowBox[{"eqnum", "=", "1"}], ",", 
@@ -471,8 +199,8 @@ the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
                RowBox[{"{", 
                 RowBox[{
                  RowBox[{"\"\<Equilibrium number \>\"", " ", "<>", " ", 
-                  RowBox[{"ToString", "[", "eqnum", "]"}], " ", "<>", " ", 
-                  "\"\< is equal to \>\""}], ",", 
+                  RowBox[{"ToString", "[", "eqnum", "]"}], " ", "<>", 
+                  " ", "\"\< is equal to \>\""}], ",", 
                  RowBox[{"ToString", "[", 
                   RowBox[{
                    RowBox[{"eqs", "[", 
@@ -482,9 +210,9 @@ the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
           ";"}]}], "]"}], ";", "\[IndentingNewLine]", 
        RowBox[{"eqnumber", "=", 
         RowBox[{
-        "Input", "[", 
-         "\"\<Enter the number of the equilibrium point you would like to \
-consider. Enter 0 if the software did not find your desired homogeneous \
+        "Input", 
+         "[", "\"\<Enter the number of the equilibrium point you would like \
+to consider. Enter 0 if the software did not find your desired homogeneous \
 steady-state or you want to consider them all\>\"", "]"}]}], ";", 
        "\[IndentingNewLine]", 
        RowBox[{"NotebookClose", "[", "aux", "]"}], ";", "\[IndentingNewLine]", 
@@ -503,8 +231,8 @@ steady-state or you want to consider them all\>\"", "]"}]}], ";",
           ";"}]}], "]"}]}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{
-       "Print", "[", 
-        "\"\<Mathematica found only one homogeneous steady-state in your \
+       "Print", 
+        "[", "\"\<Mathematica found only one homogeneous steady-state in your \
 system. It will proceed with that one.\>\"", "]"}], ";", 
        "\[IndentingNewLine]", 
        RowBox[{"eq", "=", 
@@ -525,21 +253,9 @@ system. It will proceed with that one.\>\"", "]"}], ";",
   3.869667004524927*^9, 3.8696671049160542`*^9}, {3.8696675592844677`*^9, 
   3.8696677276714444`*^9}, {3.8696699421353617`*^9, 3.869669943210584*^9}, {
   3.871409127548854*^9, 3.871409128536146*^9}, {3.8726947689029846`*^9, 
-  3.8726948121247168`*^9}, {3.896367465722149*^9, 3.8963674660641146`*^9}},
- CellLabel->"In[4]:=",ExpressionUUID->"e355d9ee-cf66-4ea3-b37b-80019a7b1bbf"],
-
-Cell[BoxData["\<\"Mathematica found only one homogeneous steady-state in your \
-system. It will proceed with that one.\"\>"], "Print",
- CellChangeTimes->{3.9249758744913397`*^9, 3.924976120497224*^9, 
-  3.924976514696241*^9, 3.9249765890570984`*^9, 3.924976874250673*^9, 
-  3.9249770015017653`*^9, 3.92497721006901*^9, 3.924977665639129*^9, 
-  3.9249778411704226`*^9, 3.925021244630951*^9, 3.9250220812304773`*^9, 
-  3.9250221267451677`*^9, 3.9250222396609516`*^9, 3.9250223930733695`*^9, 
-  3.925023335866543*^9, 3.9250235621951275`*^9, 3.925023974278597*^9},
- CellLabel->
-  "During evaluation of \
-In[4]:=",ExpressionUUID->"7f4d52c9-86c4-42d5-b902-ac1732ce317e"]
-}, Open  ]]
+  3.8726948121247168`*^9}, {3.896367465722149*^9, 3.8963674660641146`*^9}, {
+  3.9930281074202633`*^9, 3.9930281359482613`*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"e355d9ee-cf66-4ea3-b37b-80019a7b1bbf"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -569,45 +285,29 @@ Cell[BoxData[{
     ",", "\[IndentingNewLine]", 
    RowBox[{
     RowBox[{"phiNFeval", "=", 
-     RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}]}], ";", 
-    "\[IndentingNewLine]", 
-    RowBox[{"phiNFeval", "=", 
-     RowBox[{"FormattingStringsCommaSplit", "[", "phiNFeval", "]"}]}], ";", 
-    "\[IndentingNewLine]", 
-    RowBox[{"phiNFeval", "=", 
      RowBox[{"ToExpression", "[", 
-      RowBox[{"phiNFeval", ",", "TeXForm"}], "]"}]}], ";", 
-    "\[IndentingNewLine]", 
-    RowBox[{"psiNFeval", "=", 
-     RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}]}], ";", 
-    "\[IndentingNewLine]", 
-    RowBox[{"psiNFeval", "=", 
-     RowBox[{"FormattingStringsCommaSplit", "[", "psiNFeval", "]"}]}], ";", 
-    "\[IndentingNewLine]", 
+      RowBox[{"StringSplit", "[", 
+       RowBox[{
+        RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}], 
+        ",", "\"\<,\>\""}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
     RowBox[{"psiNFeval", "=", 
      RowBox[{"ToExpression", "[", 
-      RowBox[{"psiNFeval", ",", "TeXForm"}], "]"}]}], ";", 
-    "\[IndentingNewLine]", 
-    RowBox[{"W02NFeval", "=", 
-     RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}]}], ";", 
-    "\[IndentingNewLine]", 
-    RowBox[{"W02NFeval", "=", 
-     RowBox[{"FormattingStringsCommaSplit", "[", "W02NFeval", "]"}]}], ";", 
-    "\[IndentingNewLine]", 
+      RowBox[{"StringSplit", "[", 
+       RowBox[{
+        RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}], 
+        ",", "\"\<,\>\""}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
     RowBox[{"W02NFeval", "=", 
      RowBox[{"ToExpression", "[", 
-      RowBox[{"W02NFeval", ",", "TeXForm"}], "]"}]}], ";", 
-    "\[IndentingNewLine]", 
-    RowBox[{"W22NFeval", "=", 
-     RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}]}], ";", 
-    "\[IndentingNewLine]", 
-    RowBox[{"W22NFeval", "=", 
-     RowBox[{"FormattingStringsCommaSplit", "[", "W22NFeval", "]"}]}], ";", 
-    "\[IndentingNewLine]", 
+      RowBox[{"StringSplit", "[", 
+       RowBox[{
+        RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}], 
+        ",", "\"\<,\>\""}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
     RowBox[{"W22NFeval", "=", 
      RowBox[{"ToExpression", "[", 
-      RowBox[{"W22NFeval", ",", "TeXForm"}], "]"}]}], ";", 
-    "\[IndentingNewLine]", 
+      RowBox[{"StringSplit", "[", 
+       RowBox[{
+        RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}], 
+        ",", "\"\<,\>\""}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
     RowBox[{"If", "[", 
      RowBox[{
       RowBox[{
@@ -619,114 +319,43 @@ Cell[BoxData[{
        "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{"W13NFeval", "=", 
-        RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"W13NFeval", "=", 
-        RowBox[{"FormattingStringsCommaSplit", "[", "W13NFeval", "]"}]}], ";",
-        "\[IndentingNewLine]", 
-       RowBox[{"W13NFeval", "=", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{"W13NFeval", ",", "TeXForm"}], "]"}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"W33NFeval", "=", 
-        RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"W33NFeval", "=", 
-        RowBox[{"FormattingStringsCommaSplit", "[", "W33NFeval", "]"}]}], ";",
-        "\[IndentingNewLine]", 
+         RowBox[{"StringSplit", "[", 
+          RowBox[{
+           RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}], 
+           ",", "\"\<,\>\""}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"W33NFeval", "=", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{"W33NFeval", ",", "TeXForm"}], "]"}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"W04NFeval", "=", 
-        RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"W04NFeval", "=", 
-        RowBox[{"FormattingStringsCommaSplit", "[", "W04NFeval", "]"}]}], ";",
-        "\[IndentingNewLine]", 
+         RowBox[{"StringSplit", "[", 
+          RowBox[{
+           RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}], 
+           ",", "\"\<,\>\""}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"W04NFeval", "=", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{"W04NFeval", ",", "TeXForm"}], "]"}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"W24NFeval", "=", 
-        RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"W24NFeval", "=", 
-        RowBox[{"FormattingStringsCommaSplit", "[", "W24NFeval", "]"}]}], ";",
-        "\[IndentingNewLine]", 
+         RowBox[{"StringSplit", "[", 
+          RowBox[{
+           RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}], 
+           ",", "\"\<,\>\""}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"W24NFeval", "=", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{"W24NFeval", ",", "TeXForm"}], "]"}]}], ";"}]}], 
-     "\[IndentingNewLine]", "]"}], ";", "\[IndentingNewLine]", 
+         RowBox[{"StringSplit", "[", 
+          RowBox[{
+           RowBox[{"ReadLine", "[", "\"\<Vectors.txt\>\"", "]"}], 
+           ",", "\"\<,\>\""}], "]"}], "]"}]}], ";"}]}], "\[IndentingNewLine]",
+      "]"}], ";", "\[IndentingNewLine]", 
     RowBox[{"Close", "[", "\"\<Vectors.txt\>\"", "]"}], ";", 
     "\[IndentingNewLine]", 
     RowBox[{"If", "[", 
      RowBox[{
-      RowBox[{"FileExistsQ", "[", "\"\<Third-order coefficient.mx\>\"", "]"}],
-       ",", "\[IndentingNewLine]", 
+      RowBox[{
+      "FileExistsQ", "[", "\"\<Third-order coefficient.txt\>\"", "]"}], ",", 
+      "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{"C3", "=", 
-        RowBox[{"Import", "[", "\"\<Third-order coefficient.mx\>\"", "]"}]}], 
-       ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
-      RowBox[{
-       RowBox[{"C3", "=", 
-        RowBox[{"Import", "[", "\"\<Third-order coefficient.txt\>\"", "]"}]}],
-        ";", "\[IndentingNewLine]", 
-       RowBox[{"C3", "=", 
-        RowBox[{"FormattingStrings", "[", "C3", "]"}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"C3", "=", 
-        RowBox[{"C3", "/.", 
-         RowBox[{"Table", "[", 
-          RowBox[{
-           RowBox[{
-            SubscriptBox["WzerotwoNF", 
-             RowBox[{"coordnum", "-", "1"}]], "->", 
-            RowBox[{"W02NFeval", "[", 
-             RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-           RowBox[{"{", 
-            RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"C3", "=", 
-        RowBox[{"C3", "/.", 
-         RowBox[{"Table", "[", 
-          RowBox[{
-           RowBox[{
-            SubscriptBox["WtwotwoNF", 
-             RowBox[{"coordnum", "-", "1"}]], "->", 
-            RowBox[{"W22NFeval", "[", 
-             RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-           RowBox[{"{", 
-            RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"C3", "=", 
-        RowBox[{"C3", "/.", 
-         RowBox[{"Table", "[", 
-          RowBox[{
-           RowBox[{
-            SubscriptBox["phiNF", 
-             RowBox[{"coordnum", "-", "1"}]], "->", 
-            RowBox[{"phiNFeval", "[", 
-             RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-           RowBox[{"{", 
-            RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"C3", "=", 
-        RowBox[{"C3", "/.", 
-         RowBox[{"Table", "[", 
-          RowBox[{
-           RowBox[{
-            SubscriptBox["psiNF", 
-             RowBox[{"coordnum", "-", "1"}]], "->", 
-            RowBox[{"psiNFeval", "[", 
-             RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-           RowBox[{"{", 
-            RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"Export", "[", 
-        RowBox[{"\"\<Third-order coefficient.mx\>\"", ",", "C3"}], "]"}], 
-       ";"}]}], "\[IndentingNewLine]", "]"}]}], "\[IndentingNewLine]", ",", 
-   "\[IndentingNewLine]", 
+        RowBox[{"ToExpression", "[", 
+         RowBox[{"Import", "[", "\"\<Third-order coefficient.txt\>\"", "]"}], 
+         "]"}]}], ";"}]}], "\[IndentingNewLine]", "]"}]}], 
+   "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
    RowBox[{
     RowBox[{"aux", "=", 
      RowBox[{"CreateDocument", "[", "]"}]}], ";", "\[IndentingNewLine]", 
@@ -742,40 +371,18 @@ Cell[BoxData[{
          "{", "\"\<The file 'Third-order coefficient.txt' was not found. Run \
 the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
       "]"}], ";", "\[IndentingNewLine]", 
-    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", 
-  "]"}], "\[IndentingNewLine]", 
+    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
  RowBox[{"If", "[", 
   RowBox[{
    RowBox[{
-    RowBox[{
-    "FileExistsQ", "[", "\"\<Determinant of the Jacobian matrix.txt\>\"", 
-     "]"}], " ", "||", " ", 
-    RowBox[{
-    "FileExistsQ", "[", "\"\<Determinant of the Jacobian matrix.mx\>\"", 
-     "]"}]}], ",", "\[IndentingNewLine]", 
-   RowBox[{"If", "[", 
-    RowBox[{
-     RowBox[{
-     "FileExistsQ", "[", "\"\<Determinant of the Jacobian matrix.mx\>\"", 
-      "]"}], ",", "\[IndentingNewLine]", 
-     RowBox[{
-      RowBox[{"zerodet", "=", 
-       RowBox[{
-       "Import", "[", "\"\<Determinant of the Jacobian matrix.mx\>\"", 
-        "]"}]}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
-     RowBox[{
-      RowBox[{"zerodet", "=", 
-       RowBox[{
-       "Import", "[", "\"\<Determinant of the Jacobian matrix.txt\>\"", 
-        "]"}]}], ";", "\[IndentingNewLine]", 
-      RowBox[{"zerodet", "=", 
-       RowBox[{"FormattingStrings", "[", "zerodet", "]"}]}], ";", 
-      "\[IndentingNewLine]", 
-      RowBox[{"Export", "[", 
-       RowBox[{
-       "\"\<Determinant of the Jacobian matrix.mx\>\"", ",", " ", "zerodet"}],
-        "]"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
-   ",", "\[IndentingNewLine]", 
+   "FileExistsQ", "[", "\"\<Determinant of the Jacobian matrix.txt\>\"", 
+    "]"}], ",", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"zerodet", "=", 
+     RowBox[{"ToExpression", "[", 
+      RowBox[{
+      "Import", "[", "\"\<Determinant of the Jacobian matrix.txt\>\"", "]"}], 
+      "]"}]}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
    RowBox[{
     RowBox[{"aux", "=", 
      RowBox[{"CreateDocument", "[", "]"}]}], ";", "\[IndentingNewLine]", 
@@ -789,42 +396,20 @@ the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
         RowBox[{"Row", "[", 
          RowBox[{
          "{", "\"\<The file 'Determinant of the Jacobian matrix.txt' was not \
-found. Run the Python script first.\>\"", "}"}], "]"}], ",", 
-        "\"\<Output\>\""}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
-    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", 
-  "]"}], "\[IndentingNewLine]", 
+found. Run the Python script first.\>\"", "}"}], "]"}], 
+        ",", "\"\<Output\>\""}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
+    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
  RowBox[{"If", "[", 
   RowBox[{
    RowBox[{
-    RowBox[{
-    "FileExistsQ", "[", "\"\<Derivative of the Determinant.txt\>\"", "]"}], 
-    " ", "||", " ", 
-    RowBox[{
-    "FileExistsQ", "[", "\"\<Derivative of the Determinant.mx\>\"", "]"}]}], 
-   ",", "\[IndentingNewLine]", 
-   RowBox[{"If", "[", 
-    RowBox[{
-     RowBox[{
-     "FileExistsQ", "[", "\"\<Derivative of the Determinant.mx\>\"", "]"}], 
-     ",", "\[IndentingNewLine]", 
-     RowBox[{
-      RowBox[{"zeroder", "=", 
-       RowBox[{
-       "Import", "[", "\"\<Derivative of the Determinant.mx\>\"", "]"}]}], 
-      ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
-     RowBox[{
-      RowBox[{"zeroder", "=", 
-       RowBox[{
-       "Import", "[", "\"\<Derivative of the Determinant.txt\>\"", "]"}]}], 
-      ";", "\[IndentingNewLine]", 
-      RowBox[{"zeroder", "=", 
-       RowBox[{"FormattingStrings", "[", "zeroder", "]"}]}], ";", 
-      "\[IndentingNewLine]", 
-      RowBox[{"Export", "[", 
-       RowBox[{
-       "\"\<Derivative of the Determinant.mx\>\"", ",", " ", "zeroder"}], 
-       "]"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
-   ",", "\[IndentingNewLine]", 
+   "FileExistsQ", "[", "\"\<Derivative of the Determinant.txt\>\"", "]"}], ",",
+    "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"zeroder", "=", 
+     RowBox[{"ToExpression", "[", 
+      RowBox[{
+      "Import", "[", "\"\<Derivative of the Determinant.txt\>\"", "]"}], 
+      "]"}]}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
    RowBox[{
     RowBox[{"aux", "=", 
      RowBox[{"CreateDocument", "[", "]"}]}], ";", "\[IndentingNewLine]", 
@@ -838,36 +423,18 @@ found. Run the Python script first.\>\"", "}"}], "]"}], ",",
         RowBox[{"Row", "[", 
          RowBox[{
          "{", "\"\<The file 'Derivative of the Determinant.txt' was not \
-found. Run the Python script first.\>\"", "}"}], "]"}], ",", 
-        "\"\<Output\>\""}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
-    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", 
-  "]"}], "\[IndentingNewLine]", 
+found. Run the Python script first.\>\"", "}"}], "]"}], 
+        ",", "\"\<Output\>\""}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
+    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
  RowBox[{"If", "[", 
   RowBox[{
+   RowBox[{"FileExistsQ", "[", "\"\<Non-zero variable.txt\>\"", "]"}], ",", 
+   "\[IndentingNewLine]", 
    RowBox[{
-    RowBox[{"FileExistsQ", "[", "\"\<Non-zero variable.txt\>\"", "]"}], " ", "||",
-     " ", 
-    RowBox[{"FileExistsQ", "[", "\"\<Non-zero variable.mx\>\"", "]"}]}], ",", 
-   "\[IndentingNewLine]", 
-   RowBox[{"If", "[", 
-    RowBox[{
-     RowBox[{"FileExistsQ", "[", "\"\<Non-zero variable.mx\>\"", "]"}], ",", 
-     "\[IndentingNewLine]", 
-     RowBox[{
-      RowBox[{"nonzero", "=", 
-       RowBox[{"Import", "[", "\"\<Non-zero variable.mx\>\"", "]"}]}], ";"}], 
-     "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
-     RowBox[{
-      RowBox[{"nonzero", "=", 
-       RowBox[{"Import", "[", "\"\<Non-zero variable.txt\>\"", "]"}]}], ";", 
-      "\[IndentingNewLine]", 
-      RowBox[{"nonzero", "=", 
-       RowBox[{"FormattingStrings", "[", "nonzero", "]"}]}], ";", 
-      "\[IndentingNewLine]", 
-      RowBox[{"Export", "[", 
-       RowBox[{"\"\<Non-zero variable.mx\>\"", ",", " ", "nonzero"}], "]"}], 
-      ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", ",", 
-   "\[IndentingNewLine]", 
+    RowBox[{"nonzero", "=", 
+     RowBox[{"ToExpression", "[", 
+      RowBox[{"Import", "[", "\"\<Non-zero variable.txt\>\"", "]"}], "]"}]}], 
+    ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
    RowBox[{
     RowBox[{"aux", "=", 
      RowBox[{"CreateDocument", "[", "]"}]}], ";", "\[IndentingNewLine]", 
@@ -883,12 +450,11 @@ found. Run the Python script first.\>\"", "}"}], "]"}], ",",
          "{", "\"\<The file 'Non-zero variable.txt' was not found. Run the \
 Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}], 
      "]"}], ";", "\[IndentingNewLine]", 
-    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", 
-  "]"}], "\[IndentingNewLine]", 
+    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
  RowBox[{"If", "[", 
   RowBox[{
-   RowBox[{"FileExistsQ", "[", "\"\<Fixed parameter values.txt\>\"", "]"}], 
-   ",", "\[IndentingNewLine]", 
+   RowBox[{"FileExistsQ", "[", "\"\<Fixed parameter values.txt\>\"", "]"}], ",",
+    "\[IndentingNewLine]", 
    RowBox[{
     RowBox[{"Nparametereval", "=", 
      RowBox[{"Length", "@", 
@@ -912,8 +478,7 @@ Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
          "{", "\"\<The file 'Fixed parameter values.txt' was not found. Run \
 the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
       "]"}], ";", "\[IndentingNewLine]", 
-    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", 
-  "]"}], "\[IndentingNewLine]", 
+    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"fixedpar", "=", 
    RowBox[{"{", "}"}]}], ";"}], "\[IndentingNewLine]", 
@@ -928,24 +493,19 @@ the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
       RowBox[{"parnum", "++"}], ",", "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{"aux", "=", 
-        RowBox[{
-        "ReadLine", "[", "\"\<Fixed parameter values.txt\>\"", "]"}]}], ";", 
-       "\[IndentingNewLine]", 
-       RowBox[{"aux", "=", 
-        RowBox[{"FormattingStringsCommaSplit", "[", "aux", "]"}]}], ";", 
-       "\[IndentingNewLine]", 
+        RowBox[{"StringSplit", "[", 
+         RowBox[{
+          RowBox[{
+          "ReadLine", "[", "\"\<Fixed parameter values.txt\>\"", "]"}], 
+          ",", "\"\<,\>\""}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"parname", "=", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{
-          RowBox[{"aux", "[", 
-           RowBox[{"[", "1", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], ";", 
-       "\[IndentingNewLine]", 
+         RowBox[{"aux", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"parval", "=", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{
-          RowBox[{"aux", "[", 
-           RowBox[{"[", "2", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], ";", 
-       "\[IndentingNewLine]", 
+         RowBox[{"aux", "[", 
+          RowBox[{"[", "2", "]"}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"AppendTo", "[", 
         RowBox[{"fixedpar", ",", 
          RowBox[{"parname", "->", "parval"}]}], "]"}], ";"}]}], 
@@ -990,9 +550,10 @@ the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
    3.8968813286905794`*^9}, {3.8968831061039667`*^9, 3.8968831115627*^9}, {
    3.925021662572956*^9, 3.9250216661560736`*^9}, {3.9250216990339966`*^9, 
    3.925021843713601*^9}, {3.925021910914941*^9, 3.9250219514080935`*^9}, {
-   3.925022224060548*^9, 3.925022225627737*^9}, 
-   3.9250266895704017`*^9},ExpressionUUID->"47b09d0b-e895-4096-b07a-\
-c4c7a19e5112"]
+   3.925022224060548*^9, 3.925022225627737*^9}, 3.9250266895704017`*^9, {
+   3.9930281632557983`*^9, 3.9930284903300266`*^9}, {3.993028528419533*^9, 
+   3.9930285360481224`*^9}, {3.9930455958574142`*^9, 3.9930456024297924`*^9}},
+ CellLabel->"In[11]:=",ExpressionUUID->"47b09d0b-e895-4096-b07a-c4c7a19e5112"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -1031,12 +592,15 @@ Cell[BoxData[{
    RowBox[{
     RowBox[{"If", "[", 
      RowBox[{
-      RowBox[{"FileExistsQ", "[", "\"\<Parameters on axes.txt\>\"", "]"}], 
-      ",", "\[IndentingNewLine]", 
+      RowBox[{"FileExistsQ", "[", "\"\<Parameters on axes.txt\>\"", "]"}], ",",
+       "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{"aux", "=", 
-        RowBox[{"ReadLine", "[", "\"\<Parameters on axes.txt\>\"", "]"}]}], 
-       ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
+        RowBox[{"StringSplit", "[", 
+         RowBox[{
+          RowBox[{"ReadLine", "[", "\"\<Parameters on axes.txt\>\"", "]"}], 
+          ",", "\"\<,\>\""}], "]"}]}], ";"}], "\[IndentingNewLine]", ",", 
+      "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{"aux", "=", 
         RowBox[{"CreateDocument", "[", "]"}]}], ";", "\[IndentingNewLine]", 
@@ -1054,36 +618,27 @@ the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
          "]"}], ";", "\[IndentingNewLine]", 
        RowBox[{"Quit", "[", "]"}]}]}], "\[IndentingNewLine]", "]"}], ";", 
     "\[IndentingNewLine]", 
-    RowBox[{"aux", "=", 
-     RowBox[{"FormattingStringsCommaSplit", "[", "aux", "]"}]}], ";", 
-    "\[IndentingNewLine]", 
     RowBox[{
      RowBox[{"par", "[", 
       RowBox[{"[", "parnum", "]"}], "]"}], "=", 
      RowBox[{"ToExpression", "[", 
-      RowBox[{
-       RowBox[{"aux", "[", 
-        RowBox[{"[", "1", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], ";", 
-    "\[IndentingNewLine]", 
+      RowBox[{"aux", "[", 
+       RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
     RowBox[{
      RowBox[{"lowerbound", "[", 
       RowBox[{"[", "parnum", "]"}], "]"}], "=", 
      RowBox[{"ToExpression", "[", 
-      RowBox[{
-       RowBox[{"aux", "[", 
-        RowBox[{"[", "2", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], ";", 
-    "\[IndentingNewLine]", 
+      RowBox[{"aux", "[", 
+       RowBox[{"[", "2", "]"}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
     RowBox[{
      RowBox[{"upperbound", "[", 
       RowBox[{"[", "parnum", "]"}], "]"}], "=", 
      RowBox[{"ToExpression", "[", 
-      RowBox[{
-       RowBox[{"aux", "[", 
-        RowBox[{"[", "3", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], ";"}]}], 
+      RowBox[{"aux", "[", 
+       RowBox[{"[", "3", "]"}], "]"}], "]"}]}], ";"}]}], 
   "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
  RowBox[{
-  RowBox[{"Close", "[", "\"\<Parameters on axes.txt\>\"", "]"}], 
-  ";"}], "\[IndentingNewLine]", 
+  RowBox[{"Close", "[", "\"\<Parameters on axes.txt\>\"", "]"}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"If", "[", 
    RowBox[{
@@ -1092,12 +647,11 @@ the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
     "\[IndentingNewLine]", 
     RowBox[{
      RowBox[{"aux", "=", 
-      RowBox[{
-      "ReadLine", "[", "\"\<Actual names of parameters.txt\>\"", "]"}]}], ";",
-      "\[IndentingNewLine]", 
-     RowBox[{"aux", "=", 
-      RowBox[{"FormattingStringsCommaSplit", "[", "aux", "]"}]}], ";", 
-     "\[IndentingNewLine]", 
+      RowBox[{"StringSplit", "[", 
+       RowBox[{
+        RowBox[{
+        "ReadLine", "[", "\"\<Actual names of parameters.txt\>\"", "]"}], 
+        ",", "\"\<,\>\""}], "]"}]}], ";", "\[IndentingNewLine]", 
      RowBox[{"newparam1", "=", 
       RowBox[{"ToExpression", "[", 
        RowBox[{
@@ -1137,8 +691,11 @@ the Python script first.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}],
    3.8578102375269413`*^9}, {3.8678413074110994`*^9, 
    3.8678413086665077`*^9}, {3.8683569442142487`*^9, 3.868356972488657*^9}, {
    3.868357002776072*^9, 3.868357093129767*^9}, {3.8694356879720993`*^9, 
-   3.8694357144131703`*^9}, {3.869667233818798*^9, 3.869667241187331*^9}},
- CellLabel->"In[20]:=",ExpressionUUID->"47f29af5-90a6-416b-851b-bc0d861fff99"]
+   3.8694357144131703`*^9}, {3.869667233818798*^9, 3.869667241187331*^9}, {
+   3.9930286875943947`*^9, 3.9930287063631134`*^9}, {3.993028765404459*^9, 
+   3.9930287920813828`*^9}, {3.99305372220817*^9, 
+   3.9930537284984818`*^9}},ExpressionUUID->"47f29af5-90a6-416b-851b-\
+bc0d861fff99"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -1200,8 +757,7 @@ Cell[BoxData[{
        RowBox[{"var", "[", 
         RowBox[{"[", "varnum", "]"}], "]"}], "[", "time", "]"}]}], ",", 
      RowBox[{"{", 
-      RowBox[{"varnum", ",", "nvar"}], "}"}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"varnum", ",", "nvar"}], "}"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"kineticsaux", "=", 
    RowBox[{
@@ -1271,12 +827,10 @@ Cell[BoxData[{
  RowBox[{
   RowBox[{"equations", "=", 
    RowBox[{"Append", "[", 
-    RowBox[{"kineticsaux", ",", "zerodetaux"}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+    RowBox[{"kineticsaux", ",", "zerodetaux"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"AppendTo", "[", 
-   RowBox[{"equations", ",", "zeroderaux"}], "]"}], 
-  ";"}], "\[IndentingNewLine]", 
+   RowBox[{"equations", ",", "zeroderaux"}], "]"}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"equations", "=", 
    RowBox[{"D", "[", 
@@ -1307,8 +861,7 @@ Cell[BoxData[{
          RowBox[{"var", "[", 
           RowBox[{"[", "varnum", "]"}], "]"}], "'"}], "[", "time", "]"}], 
        "2"]}], "-", 
-     SuperscriptBox["curvespeed", "2"]}]}], "]"}], 
-  ";"}], "\[IndentingNewLine]", 
+     SuperscriptBox["curvespeed", "2"]}]}], "]"}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"equations", "=", 
    RowBox[{"Table", "[", 
@@ -1318,21 +871,18 @@ Cell[BoxData[{
        RowBox[{"[", "equationnumber", "]"}], "]"}], "==", "0"}], ",", 
      RowBox[{"{", 
       RowBox[{"equationnumber", ",", 
-       RowBox[{"Length", "[", "equations", "]"}]}], "}"}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+       RowBox[{"Length", "[", "equations", "]"}]}], "}"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"equationsGlobalLP", "=", 
    RowBox[{"Append", "[", 
     RowBox[{"kineticsaux", ",", 
      RowBox[{"zerodetaux", "/.", 
       RowBox[{
-       RowBox[{"muNF", "[", "time", "]"}], "->", "0"}]}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+       RowBox[{"muNF", "[", "time", "]"}], "->", "0"}]}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"equationsGlobalLP", "=", 
    RowBox[{"D", "[", 
-    RowBox[{"equationsGlobalLP", ",", "time"}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+    RowBox[{"equationsGlobalLP", ",", "time"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"AppendTo", "[", 
    RowBox[{"equationsGlobalLP", ",", 
@@ -1356,8 +906,7 @@ Cell[BoxData[{
          RowBox[{"var", "[", 
           RowBox[{"[", "varnum", "]"}], "]"}], "'"}], "[", "time", "]"}], 
        "2"]}], "-", 
-     SuperscriptBox["curvespeed", "2"]}]}], "]"}], 
-  ";"}], "\[IndentingNewLine]", 
+     SuperscriptBox["curvespeed", "2"]}]}], "]"}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"equationsGlobalLP", "=", 
    RowBox[{"Table", "[", 
@@ -1376,8 +925,7 @@ Cell[BoxData[{
      RowBox[{"var", "[", 
       RowBox[{"[", "varnum", "]"}], "]"}], ",", 
      RowBox[{"{", 
-      RowBox[{"varnum", ",", "nvar"}], "}"}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"varnum", ",", "nvar"}], "}"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"AppendTo", "[", 
    RowBox[{"allvar", ",", 
@@ -1400,8 +948,7 @@ Cell[BoxData[{
        RowBox[{"[", "nvar", "]"}], "]"}], "[", "time", "]"}], ",", 
      RowBox[{"{", 
       RowBox[{"nvar", ",", 
-       RowBox[{"Length", "[", "allvar", "]"}]}], "}"}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+       RowBox[{"Length", "[", "allvar", "]"}]}], "}"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"allvarGlobalLP", "=", 
    RowBox[{"Table", "[", 
@@ -1409,8 +956,7 @@ Cell[BoxData[{
      RowBox[{"var", "[", 
       RowBox[{"[", "varnum", "]"}], "]"}], ",", 
      RowBox[{"{", 
-      RowBox[{"varnum", ",", "nvar"}], "}"}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"varnum", ",", "nvar"}], "}"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"AppendTo", "[", 
    RowBox[{"allvarGlobalLP", ",", 
@@ -1435,15 +981,15 @@ Cell[BoxData[{
  RowBox[{"If", "[", 
   RowBox[{
    RowBox[{
-   "FileExistsQ", "[", 
-    "\"\<Initial conditions for Turing bifurcation curves.txt\>\"", "]"}], 
-   ",", "\[IndentingNewLine]", 
+   "FileExistsQ", 
+    "[", "\"\<Initial conditions for Turing bifurcation curves.txt\>\"", 
+    "]"}], ",", "\[IndentingNewLine]", 
    RowBox[{
     RowBox[{"numberofbifurcationcurves", "=", 
      RowBox[{"Length", "@", 
       RowBox[{"ReadList", "[", 
-       RowBox[{
-       "\"\<Initial conditions for Turing bifurcation curves.txt\>\"", ",", 
+       RowBox[{"\"\<Initial conditions for Turing bifurcation curves.txt\>\"",
+         ",", 
         RowBox[{"null", "@", "String"}], ",", 
         RowBox[{"NullRecords", "->", "True"}]}], "]"}]}]}], ";"}], 
    "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
@@ -1460,10 +1006,9 @@ Cell[BoxData[{
         RowBox[{"Row", "[", 
          RowBox[{
          "{", "\"\<Initial conditions for Turing bifurcation curves.txt' was \
-not found. Run the Python script first.\>\"", "}"}], "]"}], ",", 
-        "\"\<Output\>\""}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
-    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", 
-  "]"}], "\[IndentingNewLine]", 
+not found. Run the Python script first.\>\"", "}"}], "]"}], 
+        ",", "\"\<Output\>\""}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
+    RowBox[{"Quit", "[", "]"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"initialvalueTuring", "=", 
    RowBox[{"{", "}"}]}], ";"}], "\[IndentingNewLine]", 
@@ -1474,31 +1019,27 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
    RowBox[{"bifnum", "++"}], ",", "\[IndentingNewLine]", 
    RowBox[{
     RowBox[{"aux", "=", 
-     RowBox[{
-     "ReadLine", "[", 
-      "\"\<Initial conditions for Turing bifurcation curves.txt\>\"", "]"}]}],
-     ";", "\[IndentingNewLine]", 
-    RowBox[{"aux", "=", 
-     RowBox[{"FormattingStringsCommaSplit", "[", "aux", "]"}]}], ";", 
-    "\[IndentingNewLine]", 
+     RowBox[{"StringSplit", "[", 
+      RowBox[{
+       RowBox[{
+       "ReadLine", 
+        "[", "\"\<Initial conditions for Turing bifurcation curves.txt\>\"", 
+        "]"}], ",", "\"\<,\>\""}], "]"}]}], ";", "\[IndentingNewLine]", 
     RowBox[{"AppendTo", "[", 
      RowBox[{"initialvalueTuring", ",", 
       RowBox[{"{", 
        RowBox[{
         RowBox[{"ToExpression", "[", 
-         RowBox[{
-          RowBox[{"aux", "[", 
-           RowBox[{"[", "1", "]"}], "]"}], ",", "TeXForm"}], "]"}], ",", 
+         RowBox[{"aux", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], "]"}], ",", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{
-          RowBox[{"aux", "[", 
-           RowBox[{"[", "2", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], "}"}]}],
-      "]"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
+         RowBox[{"aux", "[", 
+          RowBox[{"[", "2", "]"}], "]"}], "]"}]}], "}"}]}], "]"}], ";"}]}], 
+  "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{
-  "Close", "[", 
-   "\"\<Initial conditions for Turing bifurcation curves.txt\>\"", "]"}], 
-  ";"}], "\[IndentingNewLine]", 
+  "Close", "[", "\"\<Initial conditions for Turing bifurcation curves.txt\>\"",
+    "]"}], ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"solutioncurves", "=", 
    RowBox[{"{", "}"}]}], ";"}], "\[IndentingNewLine]", 
@@ -1526,8 +1067,8 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
      RowBox[{
       RowBox[{"fixedparameter", "==", "1"}], ",", "\[IndentingNewLine]", 
       RowBox[{
-       RowBox[{"anotherparameter", "=", "2"}], ";"}], "\[IndentingNewLine]", 
-      ",", "\[IndentingNewLine]", 
+       RowBox[{"anotherparameter", "=", "2"}], ";"}], "\[IndentingNewLine]", ",",
+       "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{"anotherparameter", "=", "1"}], ";"}]}], "\[IndentingNewLine]",
       "]"}], ";", "\[IndentingNewLine]", 
@@ -1564,8 +1105,8 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                RowBox[{
                 RowBox[{"par", "[", 
                  RowBox[{"[", "anotherparameter", "]"}], "]"}], ",", "muNF"}],
-                "}"}], ",", "var"}], "]"}], "//", "Evaluate"}]}], "]"}]}]}], 
-       ";", "\[IndentingNewLine]", 
+                "}"}], ",", "var"}], "]"}], "//", "Evaluate"}]}], "]"}]}]}], ";",
+        "\[IndentingNewLine]", 
        RowBox[{"initialvaluesGlobalLP", "=", 
         RowBox[{"Quiet", "@", 
          RowBox[{"NSolve", "[", 
@@ -1670,8 +1211,8 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
         "]"}], ",", 
        RowBox[{"{", 
         RowBox[{"initialsolnum", ",", 
-         RowBox[{"Length", "[", "initialvalues", "]"}]}], "}"}]}], "]"}]}], 
-    ";", "\[IndentingNewLine]", 
+         RowBox[{"Length", "[", "initialvalues", "]"}]}], "}"}]}], "]"}]}], ";",
+     "\[IndentingNewLine]", 
     RowBox[{"initialvalues", "=", 
      RowBox[{"DeleteDuplicates", "[", "initialvalues", "]"}]}], ";", 
     "\[IndentingNewLine]", 
@@ -1768,9 +1309,9 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                   RowBox[{
                    RowBox[{"(", 
                     RowBox[{
-                    RowBox[{"var", "/.", "eq"}], "/.", "fixedpar"}], ")"}], 
-                   "-", "var"}], "]"}], "<", "tol"}], ",", "True"}], "]"}], 
-              " ", "&&", " ", 
+                    RowBox[{"var", "/.", "eq"}], "/.", "fixedpar"}], ")"}], "-",
+                    "var"}], "]"}], "<", "tol"}], ",", "True"}], "]"}], " ", "&&",
+               " ", 
               RowBox[{
                RowBox[{"lowerbound", "[", 
                 RowBox[{"[", "anotherparameter", "]"}], "]"}], "<=", 
@@ -1887,12 +1428,12 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                   RowBox[{
                    RowBox[{
                     RowBox[{"par", "[", 
-                    RowBox[{"[", "1", "]"}], "]"}], "[", "time", "]"}], "==", 
+                    RowBox[{"[", "1", "]"}], "]"}], "[", "time", "]"}], "<", 
                    RowBox[{
                     RowBox[{"lowerbound", "[", 
                     RowBox[{"[", "1", "]"}], "]"}], "-", 
-                    "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-                 "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                    "smalldifferential"}]}], "//", "Evaluate"}], 
+                 ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
              "\[IndentingNewLine]", 
              RowBox[{"AppendTo", "[", 
               RowBox[{"equationsaux", ",", 
@@ -1902,12 +1443,12 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                   RowBox[{
                    RowBox[{
                     RowBox[{"par", "[", 
-                    RowBox[{"[", "1", "]"}], "]"}], "[", "time", "]"}], "==", 
+                    RowBox[{"[", "1", "]"}], "]"}], "[", "time", "]"}], ">", 
                    RowBox[{
                     RowBox[{"upperbound", "[", 
                     RowBox[{"[", "1", "]"}], "]"}], "+", 
-                    "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-                 "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                    "smalldifferential"}]}], "//", "Evaluate"}], 
+                 ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
              "\[IndentingNewLine]", 
              RowBox[{"AppendTo", "[", 
               RowBox[{"equationsaux", ",", 
@@ -1917,12 +1458,12 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                   RowBox[{
                    RowBox[{
                     RowBox[{"par", "[", 
-                    RowBox[{"[", "2", "]"}], "]"}], "[", "time", "]"}], "==", 
+                    RowBox[{"[", "2", "]"}], "]"}], "[", "time", "]"}], "<", 
                    RowBox[{
                     RowBox[{"lowerbound", "[", 
                     RowBox[{"[", "2", "]"}], "]"}], "-", 
-                    "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-                 "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                    "smalldifferential"}]}], "//", "Evaluate"}], 
+                 ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
              "\[IndentingNewLine]", 
              RowBox[{"AppendTo", "[", 
               RowBox[{"equationsaux", ",", 
@@ -1932,25 +1473,24 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                   RowBox[{
                    RowBox[{
                     RowBox[{"par", "[", 
-                    RowBox[{"[", "2", "]"}], "]"}], "[", "time", "]"}], "==", 
+                    RowBox[{"[", "2", "]"}], "]"}], "[", "time", "]"}], ">", 
                    RowBox[{
                     RowBox[{"upperbound", "[", 
                     RowBox[{"[", "2", "]"}], "]"}], "+", 
-                    "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-                 "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                    "smalldifferential"}]}], "//", "Evaluate"}], 
+                 ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
              "\[IndentingNewLine]", 
              RowBox[{"sol", "=", 
               RowBox[{"Quiet", "@", 
                RowBox[{"NDSolve", "[", 
                 RowBox[{"equationsaux", ",", "allvar", ",", 
                  RowBox[{"{", 
-                  RowBox[{"time", ",", "initialt", ",", "finalt"}], "}"}], 
-                 ",", 
+                  RowBox[{"time", ",", "initialt", ",", "finalt"}], "}"}], ",", 
                  RowBox[{"Method", "->", 
                   RowBox[{"{", 
-                   RowBox[{
-                   "\"\<EquationSimplification\>\"", "->", 
-                    "\"\<Residual\>\""}], "}"}]}]}], "]"}]}]}], ";", 
+                   
+                   RowBox[{"\"\<EquationSimplification\>\"", 
+                    "->", "\"\<Residual\>\""}], "}"}]}]}], "]"}]}]}], ";", 
              "\[IndentingNewLine]", 
              RowBox[{"If", "[", 
               RowBox[{
@@ -2108,9 +1648,9 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                  RowBox[{
                   RowBox[{"(", 
                    RowBox[{
-                    RowBox[{"var", "/.", "eq"}], "/.", "fixedpar"}], ")"}], 
-                  "-", "var"}], "]"}], "<", "tol"}], ",", "True"}], "]"}], 
-             " ", "&&", " ", 
+                    RowBox[{"var", "/.", "eq"}], "/.", "fixedpar"}], ")"}], "-",
+                   "var"}], "]"}], "<", "tol"}], ",", "True"}], "]"}], " ", "&&",
+              " ", 
              RowBox[{
               RowBox[{"lowerbound", "[", 
                RowBox[{"[", "anotherparameter", "]"}], "]"}], "<=", 
@@ -2221,12 +1761,12 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                   RowBox[{
                    RowBox[{
                     RowBox[{"par", "[", 
-                    RowBox[{"[", "1", "]"}], "]"}], "[", "time", "]"}], "==", 
+                    RowBox[{"[", "1", "]"}], "]"}], "[", "time", "]"}], "<", 
                    RowBox[{
                     RowBox[{"lowerbound", "[", 
                     RowBox[{"[", "1", "]"}], "]"}], "-", 
-                    "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-                 "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                    "smalldifferential"}]}], "//", "Evaluate"}], 
+                 ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
              "\[IndentingNewLine]", 
              RowBox[{"AppendTo", "[", 
               RowBox[{"equationsaux", ",", 
@@ -2236,12 +1776,12 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                   RowBox[{
                    RowBox[{
                     RowBox[{"par", "[", 
-                    RowBox[{"[", "1", "]"}], "]"}], "[", "time", "]"}], "==", 
+                    RowBox[{"[", "1", "]"}], "]"}], "[", "time", "]"}], ">", 
                    RowBox[{
                     RowBox[{"upperbound", "[", 
                     RowBox[{"[", "1", "]"}], "]"}], "+", 
-                    "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-                 "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                    "smalldifferential"}]}], "//", "Evaluate"}], 
+                 ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
              "\[IndentingNewLine]", 
              RowBox[{"AppendTo", "[", 
               RowBox[{"equationsaux", ",", 
@@ -2251,12 +1791,12 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                   RowBox[{
                    RowBox[{
                     RowBox[{"par", "[", 
-                    RowBox[{"[", "2", "]"}], "]"}], "[", "time", "]"}], "==", 
+                    RowBox[{"[", "2", "]"}], "]"}], "[", "time", "]"}], "<", 
                    RowBox[{
                     RowBox[{"lowerbound", "[", 
                     RowBox[{"[", "2", "]"}], "]"}], "-", 
-                    "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-                 "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                    "smalldifferential"}]}], "//", "Evaluate"}], 
+                 ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
              "\[IndentingNewLine]", 
              RowBox[{"AppendTo", "[", 
               RowBox[{"equationsaux", ",", 
@@ -2266,25 +1806,24 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
                   RowBox[{
                    RowBox[{
                     RowBox[{"par", "[", 
-                    RowBox[{"[", "2", "]"}], "]"}], "[", "time", "]"}], "==", 
+                    RowBox[{"[", "2", "]"}], "]"}], "[", "time", "]"}], ">", 
                    RowBox[{
                     RowBox[{"upperbound", "[", 
                     RowBox[{"[", "2", "]"}], "]"}], "+", 
-                    "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-                 "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                    "smalldifferential"}]}], "//", "Evaluate"}], 
+                 ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
              "\[IndentingNewLine]", 
              RowBox[{"sol", "=", 
               RowBox[{"Quiet", "@", 
                RowBox[{"NDSolve", "[", 
                 RowBox[{"equationsaux", ",", "allvarGlobalLP", ",", 
                  RowBox[{"{", 
-                  RowBox[{"time", ",", "initialt", ",", "finalt"}], "}"}], 
-                 ",", 
+                  RowBox[{"time", ",", "initialt", ",", "finalt"}], "}"}], ",", 
                  RowBox[{"Method", "->", 
                   RowBox[{"{", 
-                   RowBox[{
-                   "\"\<EquationSimplification\>\"", "->", 
-                    "\"\<Residual\>\""}], "}"}]}]}], "]"}]}]}], ";", 
+                   
+                   RowBox[{"\"\<EquationSimplification\>\"", 
+                    "->", "\"\<Residual\>\""}], "}"}]}]}], "]"}]}]}], ";", 
              "\[IndentingNewLine]", 
              RowBox[{"If", "[", 
               RowBox[{
@@ -2330,8 +1869,8 @@ not found. Run the Python script first.\>\"", "}"}], "]"}], ",",
      RowBox[{"Length", "[", "solutioncurves", "]"}], "==", "0"}], " ", "&&", 
     " ", 
     RowBox[{
-     RowBox[{"Length", "[", "solutioncurvesGlobalLP", "]"}], "==", "0"}]}], 
-   ",", "\[IndentingNewLine]", 
+     RowBox[{"Length", "[", "solutioncurvesGlobalLP", "]"}], "==", "0"}]}], ",",
+    "\[IndentingNewLine]", 
    RowBox[{
     RowBox[{"aux", "=", 
      RowBox[{"CreateDocument", "[", "]"}]}], ";", "\[IndentingNewLine]", 
@@ -2640,8 +2179,13 @@ search.\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}], "]"}]}]}],
    3.8968849622645617`*^9, 3.896884965003276*^9}, {3.8968851041538734`*^9, 
    3.896885109861706*^9}, {3.896885243988021*^9, 3.8968852496980934`*^9}, {
    3.896889607565486*^9, 3.8968896217932863`*^9}, {3.8968897879922733`*^9, 
-   3.8968897988290396`*^9}, {3.8968899291864944`*^9, 3.896889937334505*^9}},
- CellLabel->"In[27]:=",ExpressionUUID->"9919ef6e-2978-4802-bd05-8061f7920bda"]
+   3.8968897988290396`*^9}, {3.8968899291864944`*^9, 3.896889937334505*^9}, {
+   3.9930285904120007`*^9, 3.993028611161642*^9}, {3.993028856730957*^9, 
+   3.993028870623699*^9}, {3.9930448878905735`*^9, 3.993044980882185*^9}, {
+   3.9930476935296974`*^9, 3.993047693780121*^9}, {3.993049420547577*^9, 
+   3.9930494208731785`*^9}, {3.993051199249237*^9, 3.993051255422716*^9}, {
+   3.993051344419527*^9, 3.9930513927837524`*^9}},
+ CellLabel->"In[25]:=",ExpressionUUID->"9919ef6e-2978-4802-bd05-8061f7920bda"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -2688,11 +2232,11 @@ Cell[BoxData[
          RowBox[{"counter", "==", "1"}], ",", "\[IndentingNewLine]", 
          RowBox[{
           RowBox[{"crosspar", "=", 
-           RowBox[{"FormattingStrings", "[", "aux", "]"}]}], ";"}], 
+           RowBox[{"ToExpression", "[", "aux", "]"}]}], ";"}], 
          "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
          RowBox[{
           RowBox[{"C11", "=", 
-           RowBox[{"FormattingStrings", "[", "aux", "]"}]}], ";"}]}], 
+           RowBox[{"ToExpression", "[", "aux", "]"}]}], ";"}]}], 
         "\[IndentingNewLine]", "]"}]}]}], "\[IndentingNewLine]", "]"}], ";", 
     "\[IndentingNewLine]", 
     RowBox[{"Close", "[", "\"\<To get cross-order coefficient.txt\>\"", "]"}],
@@ -2730,8 +2274,9 @@ Cell[BoxData[
    3.924975194821679*^9, 3.924975210403864*^9}, {3.924975900018719*^9, 
    3.924975903501376*^9}, {3.9249768415556974`*^9, 3.924976867560504*^9}, {
    3.9249771108475156`*^9, 3.9249771331839027`*^9}, {3.9250218787874355`*^9, 
-   3.9250218947602844`*^9}, {3.9250222927937346`*^9, 3.9250223236781425`*^9}},
- CellLabel->"In[64]:=",ExpressionUUID->"e502312f-1ef8-470b-9311-ad61bfb6028a"]
+   3.9250218947602844`*^9}, {3.9250222927937346`*^9, 
+   3.9250223236781425`*^9}, {3.993045306199169*^9, 3.9930453274576054`*^9}},
+ CellLabel->"In[62]:=",ExpressionUUID->"e502312f-1ef8-470b-9311-ad61bfb6028a"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -2780,13 +2325,13 @@ Cell[BoxData[
       RowBox[{"Length", "[", "solutioncurves", "]"}], "==", "0"}], " ", "&&", 
      " ", 
      RowBox[{
-      RowBox[{"Length", "[", "solutioncurvesGlobalLP", "]"}], "==", "0"}]}], 
-    ",", "\[IndentingNewLine]", 
+      RowBox[{"Length", "[", "solutioncurvesGlobalLP", "]"}], "==", "0"}]}], ",",
+     "\[IndentingNewLine]", 
     RowBox[{
      RowBox[{
-     "Throw", "[", 
-      "\"\<This script could not find a bifurcation curve for this \
-system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
+     "Throw", "[", "\"\<This script could not find a bifurcation curve for \
+this system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", 
+    "\[IndentingNewLine]", 
     RowBox[{
      RowBox[{"timedifference", "=", "1"}], ";", "\[IndentingNewLine]", 
      RowBox[{"disttol", "=", 
@@ -2802,53 +2347,32 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
      RowBox[{"If", "[", 
       RowBox[{
        RowBox[{
-        RowBox[{"ToString", "[", "criticalitybool", "]"}], "==", 
-        "\"\<y\>\""}], ",", "\[IndentingNewLine]", 
+        RowBox[{"ToString", "[", "criticalitybool", "]"}], 
+        "==", "\"\<y\>\""}], ",", "\[IndentingNewLine]", 
        RowBox[{
         RowBox[{"If", "[", 
          RowBox[{
           RowBox[{
-           RowBox[{
-           "FileExistsQ", "[", "\"\<Fifth-order coefficient.txt\>\"", "]"}], 
-           " ", "||", " ", 
-           RowBox[{
-           "FileExistsQ", "[", "\"\<Fifth-order coefficient.mx\>\"", "]"}]}], 
-          ",", "\[IndentingNewLine]", 
+          "FileExistsQ", "[", "\"\<Fifth-order coefficient.txt\>\"", "]"}], ",",
+           "\[IndentingNewLine]", 
           RowBox[{
+           RowBox[{"nC5Bool", "=", 
+            RowBox[{"Length", "@", 
+             RowBox[{"ReadList", "[", 
+              RowBox[{"\"\<Fifth-order coefficient.txt\>\"", ",", 
+               RowBox[{"null", "@", "String"}], ",", 
+               RowBox[{"NullRecords", "->", "True"}]}], "]"}]}]}], ";", 
+           "\[IndentingNewLine]", 
            RowBox[{"If", "[", 
             RowBox[{
-             RowBox[{
-             "FileExistsQ", "[", "\"\<Fifth-order coefficient.mx\>\"", "]"}], 
-             ",", "\[IndentingNewLine]", 
+             RowBox[{"nC5Bool", ">", "0"}], ",", "\[IndentingNewLine]", 
              RowBox[{
               RowBox[{"C5", "=", 
-               RowBox[{
-               "Import", "[", "\"\<Fifth-order coefficient.mx\>\"", "]"}]}], 
-              ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
-             RowBox[{
-              RowBox[{"nC5Bool", "=", 
-               RowBox[{"Length", "@", 
-                RowBox[{"ReadList", "[", 
-                 RowBox[{"\"\<Fifth-order coefficient.txt\>\"", ",", 
-                  RowBox[{"null", "@", "String"}], ",", 
-                  RowBox[{"NullRecords", "->", "True"}]}], "]"}]}]}], ";", 
-              "\[IndentingNewLine]", 
-              RowBox[{"If", "[", 
-               RowBox[{
-                RowBox[{"nC5Bool", ">", "0"}], ",", "\[IndentingNewLine]", 
+               RowBox[{"ToExpression", "[", 
                 RowBox[{
-                 RowBox[{"C5", "=", 
-                  RowBox[{
-                  "Import", "[", "\"\<Fifth-order coefficient.txt\>\"", 
-                   "]"}]}], ";", "\[IndentingNewLine]", 
-                 RowBox[{"C5", "=", 
-                  RowBox[{"FormattingStrings", "[", "C5", "]"}]}], ";", 
-                 "\[IndentingNewLine]", 
-                 RowBox[{"Export", "[", 
-                  RowBox[{
-                  "\"\<Fifth-order coefficient.mx\>\"", ",", " ", "C5"}], 
-                  "]"}], ";"}]}], "\[IndentingNewLine]", "]"}]}]}], 
-            "\[IndentingNewLine]", "]"}], ";", "\[IndentingNewLine]", 
+                "Import", "[", "\"\<Fifth-order coefficient.txt\>\"", "]"}], 
+                "]"}]}], ";"}]}], "\[IndentingNewLine]", "]"}], ";", 
+           "\[IndentingNewLine]", 
            RowBox[{"fifthcoeff", "=", 
             RowBox[{"{", "}"}]}], ";"}]}], "\[IndentingNewLine]", "]"}], ";", 
         "\[IndentingNewLine]", 
@@ -2876,16 +2400,69 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                  RowBox[{
                   RowBox[{"{", "time", "}"}], ",", "#", ",", 
                   RowBox[{"RuntimeOptions", "->", 
-                   RowBox[{
-                   "\"\<EvaluateSymbolically\>\"", "->", "False"}]}]}], "]"}],
-                 "&"}], "@", " ", 
+                   
+                   RowBox[{"\"\<EvaluateSymbolically\>\"", "->", 
+                    "False"}]}]}], "]"}], "&"}], "@", " ", 
                RowBox[{"(", 
                 RowBox[{
                  RowBox[{
                   RowBox[{
                    RowBox[{
                     RowBox[{
-                    RowBox[{"C3", "/.", "fixedpar"}], "/.", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"C3", "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W02NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W02NFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W22NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W22NFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "phiNF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"phiNFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "psiNF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"psiNFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.",
+                     "fixedpar"}], "/.", 
                     RowBox[{
                     RowBox[{"par", "[", 
                     RowBox[{"[", "1", "]"}], "]"}], "->", 
@@ -3205,6 +2782,34 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                     RowBox[{"[", "innersolnum", "]"}], "]"}]}], "/.", 
                     RowBox[{"time", "->", "critchangetemp"}]}]}], ";", 
                     "\[IndentingNewLine]", 
+                    RowBox[{"phieval", "=", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "phiNF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"phiforC5", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], ";", 
+                    "\[IndentingNewLine]", 
+                    RowBox[{"psieval", "=", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "psiNF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"psiforC5", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], ";", 
+                    "\[IndentingNewLine]", 
                     RowBox[{"W02forC5", "=", 
                     RowBox[{
                     RowBox[{
@@ -3235,29 +2840,9 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                     RowBox[{"time", "->", "critchangetemp"}]}]}], ";", 
                     "\[IndentingNewLine]", 
                     RowBox[{"W02forC5", "=", 
-                    RowBox[{"W02forC5", "/.", 
-                    RowBox[{"Table", "[", 
                     RowBox[{
-                    RowBox[{
-                    SubscriptBox["phiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"phiforC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W02forC5", "=", 
-                    RowBox[{"W02forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["psiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"psiforC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
+                    RowBox[{"W02forC5", "/.", "phieval"}], "/.", 
+                    "psieval"}]}], ";", "\[IndentingNewLine]", 
                     RowBox[{"W22forC5", "=", 
                     RowBox[{
                     RowBox[{
@@ -3288,29 +2873,37 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                     RowBox[{"time", "->", "critchangetemp"}]}]}], ";", 
                     "\[IndentingNewLine]", 
                     RowBox[{"W22forC5", "=", 
-                    RowBox[{"W22forC5", "/.", 
+                    RowBox[{
+                    RowBox[{"W22forC5", "/.", "phieval"}], "/.", 
+                    "psieval"}]}], ";", "\[IndentingNewLine]", 
+                    RowBox[{"W02eval", "=", 
                     RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["phiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"phiforC5", "[", 
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W02NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W02forC5", "[", 
                     RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
                     RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W22forC5", "=", 
-                    RowBox[{"W22forC5", "/.", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], ";", 
+                    "\[IndentingNewLine]", 
+                    RowBox[{"W22eval", "=", 
                     RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["psiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"psiforC5", "[", 
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W22NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W22forC5", "[", 
                     RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
                     RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], ";", 
+                    "\[IndentingNewLine]", 
                     RowBox[{"W13forC5", "=", 
                     RowBox[{
                     RowBox[{
@@ -3341,53 +2934,12 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                     RowBox[{"time", "->", "critchangetemp"}]}]}], ";", 
                     "\[IndentingNewLine]", 
                     RowBox[{"W13forC5", "=", 
-                    RowBox[{"W13forC5", "/.", 
-                    RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["phiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"phiforC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W13forC5", "=", 
-                    RowBox[{"W13forC5", "/.", 
-                    RowBox[{"Table", "[", 
                     RowBox[{
-                    RowBox[{
-                    SubscriptBox["psiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"psiforC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W13forC5", "=", 
-                    RowBox[{"W13forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WzerotwoNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W02forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W13forC5", "=", 
-                    RowBox[{"W13forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WtwotwoNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W22forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
+                    RowBox[{"W13forC5", "/.", "phieval"}], "/.", "psieval"}], 
+                    "/.", "W02eval"}], "/.", "W22eval"}]}], ";", 
+                    "\[IndentingNewLine]", 
                     RowBox[{"W33forC5", "=", 
                     RowBox[{
                     RowBox[{
@@ -3418,53 +2970,40 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                     RowBox[{"time", "->", "critchangetemp"}]}]}], ";", 
                     "\[IndentingNewLine]", 
                     RowBox[{"W33forC5", "=", 
-                    RowBox[{"W33forC5", "/.", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"W33forC5", "/.", "phieval"}], "/.", "psieval"}], 
+                    "/.", "W02eval"}], "/.", "W22eval"}]}], ";", 
+                    "\[IndentingNewLine]", 
+                    RowBox[{"W13eval", "=", 
                     RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["phiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"phiforC5", "[", 
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W13NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W13forC5", "[", 
                     RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
                     RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W33forC5", "=", 
-                    RowBox[{"W33forC5", "/.", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], ";", 
+                    "\[IndentingNewLine]", 
+                    RowBox[{"W33eval", "=", 
                     RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["psiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"psiforC5", "[", 
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W33NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W33forC5", "[", 
                     RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
                     RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W33forC5", "=", 
-                    RowBox[{"W33forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WzerotwoNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W02forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W33forC5", "=", 
-                    RowBox[{"W33forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WtwotwoNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W22forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], ";", 
+                    "\[IndentingNewLine]", 
                     RowBox[{"W04forC5", "=", 
                     RowBox[{
                     RowBox[{
@@ -3495,77 +3034,14 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                     RowBox[{"time", "->", "critchangetemp"}]}]}], ";", 
                     "\[IndentingNewLine]", 
                     RowBox[{"W04forC5", "=", 
-                    RowBox[{"W04forC5", "/.", 
-                    RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["phiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"phiforC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W04forC5", "=", 
-                    RowBox[{"W04forC5", "/.", 
-                    RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["psiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"psiforC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W04forC5", "=", 
-                    RowBox[{"W04forC5", "/.", 
-                    RowBox[{"Table", "[", 
                     RowBox[{
-                    RowBox[{
-                    SubscriptBox["WzerotwoNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W02forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W04forC5", "=", 
-                    RowBox[{"W04forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WtwotwoNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W22forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W04forC5", "=", 
-                    RowBox[{"W04forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WonethreeNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W13forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W04forC5", "=", 
-                    RowBox[{"W04forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WthreethreeNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W33forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
+                    RowBox[{"W04forC5", "/.", "phieval"}], "/.", "psieval"}], 
+                    "/.", "W02eval"}], "/.", "W22eval"}], "/.", "W13eval"}], "/.",
+                     "W33eval"}]}], ";", "\[IndentingNewLine]", 
                     RowBox[{"W24forC5", "=", 
                     RowBox[{
                     RowBox[{
@@ -3596,77 +3072,42 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                     RowBox[{"time", "->", "critchangetemp"}]}]}], ";", 
                     "\[IndentingNewLine]", 
                     RowBox[{"W24forC5", "=", 
-                    RowBox[{"W24forC5", "/.", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"W24forC5", "/.", "phieval"}], "/.", "psieval"}], 
+                    "/.", "W02eval"}], "/.", "W22eval"}], "/.", "W13eval"}], "/.",
+                     "W33eval"}]}], ";", "\[IndentingNewLine]", 
+                    RowBox[{"W04eval", "=", 
                     RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["phiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"phiforC5", "[", 
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W04NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W04forC5", "[", 
                     RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
                     RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W24forC5", "=", 
-                    RowBox[{"W24forC5", "/.", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], ";", 
+                    "\[IndentingNewLine]", 
+                    RowBox[{"W24eval", "=", 
                     RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["psiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"psiforC5", "[", 
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W24NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W24forC5", "[", 
                     RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
                     RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W24forC5", "=", 
-                    RowBox[{"W24forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WzerotwoNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W02forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W24forC5", "=", 
-                    RowBox[{"W24forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WtwotwoNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W22forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W24forC5", "=", 
-                    RowBox[{"W24forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WonethreeNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W13forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"W24forC5", "=", 
-                    RowBox[{"W24forC5", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WthreethreeNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W33forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], ";", 
+                    "\[IndentingNewLine]", 
                     RowBox[{"C5temp", "=", 
                     RowBox[{
                     RowBox[{
@@ -3697,101 +3138,17 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                     RowBox[{"time", "->", "critchangetemp"}]}]}], ";", 
                     "\[IndentingNewLine]", 
                     RowBox[{"C5temp", "=", 
-                    RowBox[{"C5temp", "/.", 
-                    RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["WzerofourNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W04forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"C5temp", "=", 
-                    RowBox[{"C5temp", "/.", 
-                    RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["WtwofourNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W24forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"C5temp", "=", 
-                    RowBox[{"C5temp", "/.", 
-                    RowBox[{"Table", "[", 
                     RowBox[{
                     RowBox[{
-                    SubscriptBox["WonethreeNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W13forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"C5temp", "=", 
-                    RowBox[{"C5temp", "/.", 
-                    RowBox[{"Table", "[", 
                     RowBox[{
-                    RowBox[{
-                    SubscriptBox["WthreethreeNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W33forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"C5temp", "=", 
-                    RowBox[{"C5temp", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WzerotwoNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W02forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"C5temp", "=", 
-                    RowBox[{"C5temp", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["WtwotwoNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"W22forC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"C5temp", "=", 
-                    RowBox[{"C5temp", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["phiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"phiforC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
-                    RowBox[{"C5temp", "=", 
-                    RowBox[{"C5temp", "/.", 
-                    RowBox[{"Table", "[", 
-                    RowBox[{
-                    RowBox[{
-                    SubscriptBox["psiNF", 
-                    RowBox[{"coordnum", "-", "1"}]], "->", 
-                    RowBox[{"psiforC5", "[", 
-                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}]}], 
-                    ";", "\[IndentingNewLine]", 
+                    RowBox[{"C5temp", "/.", "phieval"}], "/.", "psieval"}], "/.",
+                     "W02eval"}], "/.", "W22eval"}], "/.", "W13eval"}], "/.", 
+                    "W33eval"}], "/.", "W04eval"}], "/.", "W24eval"}]}], ";", 
+                    "\[IndentingNewLine]", 
                     RowBox[{"AppendTo", "[", 
                     RowBox[{"fifthcoeff", ",", 
                     RowBox[{"{", 
@@ -3821,8 +3178,8 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
         RowBox[{"If", "[", 
          RowBox[{
           RowBox[{
-           RowBox[{"Length", "[", "codimensiontwopoints", "]"}], ">", "0"}], 
-          ",", "\[IndentingNewLine]", 
+           RowBox[{"Length", "[", "codimensiontwopoints", "]"}], ">", "0"}], ",",
+           "\[IndentingNewLine]", 
           RowBox[{
            RowBox[{"codimensiontwopoints", "=", 
             RowBox[{
@@ -3903,8 +3260,7 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                     RowBox[{"[", 
                     RowBox[{"3", "+", "varnum"}], "]"}], "]"}]}], ",", 
                   RowBox[{"{", 
-                   RowBox[{"varnum", ",", "nvar"}], "}"}]}], "]"}]}], "]"}], 
-              ",", 
+                   RowBox[{"varnum", ",", "nvar"}], "}"}]}], "]"}]}], "]"}], ",", 
               RowBox[{"{", 
                RowBox[{"critnum", ",", 
                 RowBox[{"Length", "[", "codimensiontwopoints", "]"}]}], 
@@ -3969,22 +3325,21 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                RowBox[{"Length", "[", "fifthcoeff", "]"}], ">", "0"}]}], ",", 
              RowBox[{
               RowBox[{"Export", "[", 
-               RowBox[{
-               "\"\<Fifth-order coefficient at codimension-two bifurcation \
-points.txt\>\"", ",", "fifthcoeff"}], "]"}], ";"}], "\[IndentingNewLine]", 
-             ",", "\[IndentingNewLine]", 
+               
+               RowBox[{"\"\<Fifth-order coefficient at codimension-two \
+bifurcation points.txt\>\"", ",", "fifthcoeff"}], "]"}], ";"}], 
+             "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
              RowBox[{
               RowBox[{"If", "[", 
                RowBox[{
                 RowBox[{
                  RowBox[{"ValueQ", "[", "critchange", "]"}], " ", "&&", " ", 
                  RowBox[{
-                  RowBox[{"Length", "[", "critchange", "]"}], ">", "0"}]}], 
-                ",", 
+                  RowBox[{"Length", "[", "critchange", "]"}], ">", "0"}]}], ",", 
                 RowBox[{"Export", "[", 
-                 RowBox[{
-                 "\"\<Codimension-two bifurcation points.txt\>\"", ",", 
-                  "critchange"}], "]"}]}], "]"}], ";"}]}], 
+                 
+                 RowBox[{"\"\<Codimension-two bifurcation points.txt\>\"", ",",
+                   "critchange"}], "]"}]}], "]"}], ";"}]}], 
             "\[IndentingNewLine]", "]"}]}]}], "\[IndentingNewLine]", 
          "]"}]}]}], "\[IndentingNewLine]", "]"}]}]}], "\[IndentingNewLine]", 
    "]"}], "\[IndentingNewLine]", "]"}]], "Input",
@@ -4169,8 +3524,12 @@ points.txt\>\"", ",", "fifthcoeff"}], "]"}], ";"}], "\[IndentingNewLine]",
    3.925022179331664*^9}, {3.925022533851693*^9, 3.925022685184902*^9}, {
    3.92502272049498*^9, 3.925022921271954*^9}, {3.925022974370472*^9, 
    3.9250230609223948`*^9}, {3.9250233923486314`*^9, 3.92502339856343*^9}, {
-   3.9250236734952526`*^9, 3.925023919188111*^9}},
- CellLabel->"In[65]:=",ExpressionUUID->"fb8b154a-015f-45ba-964e-1aa654390a6e"]
+   3.9250236734952526`*^9, 3.925023919188111*^9}, {3.993045371329378*^9, 
+   3.993045400171524*^9}, {3.9930457375096855`*^9, 3.9930460449668407`*^9}, {
+   3.9930463056400146`*^9, 3.993046311650831*^9}, {3.993046525028532*^9, 
+   3.9930465360996056`*^9}, {3.993046613894966*^9, 3.9930470903084583`*^9}, {
+   3.993047125379772*^9, 3.9930471255302544`*^9}},
+ CellLabel->"In[63]:=",ExpressionUUID->"fb8b154a-015f-45ba-964e-1aa654390a6e"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -4223,13 +3582,13 @@ Cell[BoxData[
       RowBox[{"Length", "[", "solutioncurves", "]"}], "==", "0"}], " ", "&&", 
      " ", 
      RowBox[{
-      RowBox[{"Length", "[", "solutioncurvesGlobalLP", "]"}], "==", "0"}]}], 
-    ",", "\[IndentingNewLine]", 
+      RowBox[{"Length", "[", "solutioncurvesGlobalLP", "]"}], "==", "0"}]}], ",",
+     "\[IndentingNewLine]", 
     RowBox[{
      RowBox[{
-     "Throw", "[", 
-      "\"\<This script could not find a bifurcation curve for this \
-system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
+     "Throw", "[", "\"\<This script could not find a bifurcation curve for \
+this system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", 
+    "\[IndentingNewLine]", 
     RowBox[{
      RowBox[{"If", "[", 
       RowBox[{
@@ -4331,7 +3690,60 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
                RowBox[{
                 RowBox[{
                  RowBox[{
-                  RowBox[{"C3", "/.", "fixedpar"}], "/.", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"C3", "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W02NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W02NFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W22NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W22NFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "phiNF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"phiNFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "psiNF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"psiNFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.",
+                    "fixedpar"}], "/.", 
                   RowBox[{
                    RowBox[{"par", "[", 
                     RowBox[{"[", "1", "]"}], "]"}], "->", 
@@ -4647,8 +4059,7 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
              RowBox[{"ToString", "[", 
               RowBox[{"newparam1", ",", "StandardForm"}], "]"}], ",", 
              RowBox[{"ToString", "[", 
-              RowBox[{"newparam2", ",", "StandardForm"}], "]"}]}], "}"}]}], 
-          ",", 
+              RowBox[{"newparam2", ",", "StandardForm"}], "]"}]}], "}"}]}], ",", 
           RowBox[{"RotateLabel", "->", "False"}], ",", 
           RowBox[{"FrameStyle", "->", 
            RowBox[{"Directive", "[", 
@@ -4665,8 +4076,7 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
              RowBox[{"ToString", "[", 
               RowBox[{"newparam1", ",", "StandardForm"}], "]"}], ",", 
              RowBox[{"ToString", "[", 
-              RowBox[{"newparam2", ",", "StandardForm"}], "]"}]}], "}"}]}], 
-          ",", 
+              RowBox[{"newparam2", ",", "StandardForm"}], "]"}]}], "}"}]}], ",", 
           RowBox[{"RotateLabel", "->", "False"}], ",", 
           RowBox[{"FrameStyle", "->", 
            RowBox[{"Directive", "[", 
@@ -4808,8 +4218,9 @@ system\>\"", "]"}], ";"}], "\[IndentingNewLine]", ",", "\[IndentingNewLine]",
    3.8726947430962095`*^9}, {3.8738951894327345`*^9, 
    3.8738951903791804`*^9}, {3.883058603729489*^9, 3.8830586116116323`*^9}, {
    3.8830586436769094`*^9, 3.8830586947199016`*^9}, {3.8830593046244254`*^9, 
-   3.883059304941242*^9}, {3.896883522019199*^9, 3.8968835284450283`*^9}},
- CellLabel->"In[66]:=",ExpressionUUID->"7f0bdfc8-c8b7-4f06-9635-3f6fa686187c"]
+   3.883059304941242*^9}, {3.896883522019199*^9, 3.8968835284450283`*^9}, {
+   3.9930472262912273`*^9, 3.993047262001419*^9}},
+ CellLabel->"In[64]:=",ExpressionUUID->"7f0bdfc8-c8b7-4f06-9635-3f6fa686187c"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -4851,8 +4262,7 @@ Cell[BoxData[{
      RowBox[{"Length", "[", "codimensiontwopoints", "]"}], "==", "0"}]}], ",",
     "\[IndentingNewLine]", 
    RowBox[{
-    RowBox[{"checker", "=", "0"}], ";"}]}], "\[IndentingNewLine]", 
-  "]"}], "\[IndentingNewLine]", 
+    RowBox[{"checker", "=", "0"}], ";"}]}], "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]", 
  RowBox[{"If", "[", 
   RowBox[{
    RowBox[{"checker", "==", "1"}], ",", "\[IndentingNewLine]", 
@@ -4872,26 +4282,21 @@ Cell[BoxData[{
       RowBox[{"parnum", "++"}], ",", "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{"aux", "=", 
-        RowBox[{
-        "ReadLine", "[", "\"\<Codimension-two parameters on axes.txt\>\"", 
-         "]"}]}], ";", "\[IndentingNewLine]", 
-       RowBox[{"aux", "=", 
-        RowBox[{"FormattingStringsCommaSplit", "[", "aux", "]"}]}], ";", 
-       "\[IndentingNewLine]", 
+        RowBox[{"StringSplit", "[", 
+         RowBox[{
+          RowBox[{
+          "ReadLine", "[", "\"\<Codimension-two parameters on axes.txt\>\"", 
+           "]"}], ",", "\"\<,\>\""}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"auxval", "=", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{
-          RowBox[{"aux", "[", 
-           RowBox[{"[", "1", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], ";", 
-       "\[IndentingNewLine]", 
+         RowBox[{"aux", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{
         RowBox[{"par", "[", 
          RowBox[{"[", "parnum", "]"}], "]"}], "=", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{
-          RowBox[{"aux", "[", 
-           RowBox[{"[", "1", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], ";", 
-       "\[IndentingNewLine]", 
+         RowBox[{"aux", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"If", "[", 
         RowBox[{
          RowBox[{"!", 
@@ -4907,21 +4312,18 @@ Cell[BoxData[{
         RowBox[{"lowerbound", "[", 
          RowBox[{"[", "parnum", "]"}], "]"}], "=", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{
-          RowBox[{"aux", "[", 
-           RowBox[{"[", "2", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], ";", 
-       "\[IndentingNewLine]", 
+         RowBox[{"aux", "[", 
+          RowBox[{"[", "2", "]"}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{
         RowBox[{"upperbound", "[", 
          RowBox[{"[", "parnum", "]"}], "]"}], "=", 
         RowBox[{"ToExpression", "[", 
-         RowBox[{
-          RowBox[{"aux", "[", 
-           RowBox[{"[", "3", "]"}], "]"}], ",", "TeXForm"}], "]"}]}], ";"}]}],
-      "\[IndentingNewLine]", "]"}], ";", "\[IndentingNewLine]", 
+         RowBox[{"aux", "[", 
+          RowBox[{"[", "3", "]"}], "]"}], "]"}]}], ";"}]}], 
+     "\[IndentingNewLine]", "]"}], ";", "\[IndentingNewLine]", 
     RowBox[{
-    "Close", "[", "\"\<Codimension-two parameters on axes.txt\>\"", "]"}], 
-    ";", "\[IndentingNewLine]", 
+    "Close", "[", "\"\<Codimension-two parameters on axes.txt\>\"", "]"}], ";",
+     "\[IndentingNewLine]", 
     RowBox[{"For", "[", 
      RowBox[{
       RowBox[{"parnum", "=", "1"}], ",", 
@@ -4969,18 +4371,17 @@ Cell[BoxData[{
     RowBox[{"If", "[", 
      RowBox[{
       RowBox[{
-      "FileExistsQ", "[", 
-       "\"\<Codimension-two actual names of parameters.txt\>\"", "]"}], ",", 
-      "\[IndentingNewLine]", 
+      "FileExistsQ", 
+       "[", "\"\<Codimension-two actual names of parameters.txt\>\"", "]"}], ",",
+       "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{"aux", "=", 
-        RowBox[{
-        "ReadLine", "[", 
-         "\"\<Codimension-two actual names of parameters.txt\>\"", "]"}]}], 
-       ";", "\[IndentingNewLine]", 
-       RowBox[{"aux", "=", 
-        RowBox[{"FormattingStringsCommaSplit", "[", "aux", "]"}]}], ";", 
-       "\[IndentingNewLine]", 
+        RowBox[{"StringSplit", "[", 
+         RowBox[{
+          RowBox[{
+          "ReadLine", 
+           "[", "\"\<Codimension-two actual names of parameters.txt\>\"", 
+           "]"}], ",", "\"\<,\>\""}], "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"newparam1", "=", 
         RowBox[{"ToExpression", "[", 
          RowBox[{
@@ -5032,8 +4433,11 @@ Cell[BoxData[{
    3.8968824128044257`*^9}, {3.896882462785227*^9, 3.896882463284732*^9}, {
    3.8968825065139303`*^9, 3.896882647844783*^9}, {3.896891538627714*^9, 
    3.896891545591498*^9}, {3.896892523635418*^9, 3.8968925239475355`*^9}, {
-   3.8968960273822784`*^9, 3.8968960406466837`*^9}, 3.896905618440384*^9},
- CellLabel->"In[67]:=",ExpressionUUID->"8e231fa1-823f-4b7e-9741-54fb6726aef5"]
+   3.8968960273822784`*^9, 3.8968960406466837`*^9}, 3.896905618440384*^9, {
+   3.9930473284761543`*^9, 3.993047357924448*^9}, {3.993047399580225*^9, 
+   3.9930474251796856`*^9}, {3.993053746658396*^9, 
+   3.993053757047556*^9}},ExpressionUUID->"8e231fa1-823f-4b7e-9741-\
+54fb6726aef5"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -5173,7 +4577,60 @@ Cell[BoxData[
        RowBox[{
         RowBox[{
          RowBox[{
-          RowBox[{"C3", "/.", "fixedpar3"}], "/.", 
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{"C3", "/.", 
+               RowBox[{"Table", "[", 
+                RowBox[{
+                 RowBox[{
+                  RowBox[{"ToExpression", "[", 
+                   RowBox[{
+                    RowBox[{"ToString", "[", "W02NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                  RowBox[{"W02NFeval", "[", 
+                   RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                 RowBox[{"{", 
+                  RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+              RowBox[{"Table", "[", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"ToExpression", "[", 
+                  RowBox[{
+                   RowBox[{"ToString", "[", "W22NF", "]"}], " ", "<>", " ", 
+                   RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                 RowBox[{"W22NFeval", "[", 
+                  RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                RowBox[{"{", 
+                 RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+             RowBox[{"Table", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"ToExpression", "[", 
+                 RowBox[{
+                  RowBox[{"ToString", "[", "phiNF", "]"}], " ", "<>", " ", 
+                  RowBox[{"ToString", "[", 
+                   RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                RowBox[{"phiNFeval", "[", 
+                 RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+               RowBox[{"{", 
+                RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+            RowBox[{"Table", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"ToExpression", "[", 
+                RowBox[{
+                 RowBox[{"ToString", "[", "psiNF", "]"}], " ", "<>", " ", 
+                 RowBox[{"ToString", "[", 
+                  RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+               RowBox[{"psiNFeval", "[", 
+                RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+              RowBox[{"{", 
+               RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+           "fixedpar3"}], "/.", 
           RowBox[{
            RowBox[{"par", "[", 
             RowBox[{"[", "1", "]"}], "]"}], "->", 
@@ -5214,20 +4671,17 @@ Cell[BoxData[
         RowBox[{
          RowBox[{
           RowBox[{"par", "[", 
-           RowBox[{"[", "1", "]"}], "]"}], "'"}], "[", "time", "]"}], "2"], 
-       "+", 
+           RowBox[{"[", "1", "]"}], "]"}], "'"}], "[", "time", "]"}], "2"], "+", 
        SuperscriptBox[
         RowBox[{
          RowBox[{
           RowBox[{"par", "[", 
-           RowBox[{"[", "2", "]"}], "]"}], "'"}], "[", "time", "]"}], "2"], 
-       "+", 
+           RowBox[{"[", "2", "]"}], "]"}], "'"}], "[", "time", "]"}], "2"], "+", 
        SuperscriptBox[
         RowBox[{
          RowBox[{
           RowBox[{"par", "[", 
-           RowBox[{"[", "3", "]"}], "]"}], "'"}], "[", "time", "]"}], "2"], 
-       "+", 
+           RowBox[{"[", "3", "]"}], "]"}], "'"}], "[", "time", "]"}], "2"], "+", 
        SuperscriptBox[
         RowBox[{
          RowBox[{"muNF", "'"}], "[", "time", "]"}], "2"], "+", 
@@ -5307,15 +4761,17 @@ Cell[BoxData[
          RowBox[{"inp", "=", 
           RowBox[{"HoldForm", "[", 
            RowBox[{"Input", "[", 
-            RowBox[{
-            "\"\<Would you like to continue point \>\"", " ", "<>", " ", 
+            
+            RowBox[{"\"\<Would you like to continue point \>\"", " ", "<>", 
+             " ", 
              RowBox[{"ToString", "[", 
               RowBox[{
                RowBox[{"codimensiontwopoints", "[", 
                 RowBox[{"[", "pointnum", "]"}], "]"}], "[", 
                RowBox[{"[", 
-                RowBox[{";;", "2"}], "]"}], "]"}], "]"}], " ", "<>", " ", 
-             "\"\<[y/n]\>\""}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+                RowBox[{";;", "2"}], "]"}], "]"}], "]"}], " ", "<>", 
+             " ", "\"\<[y/n]\>\""}], "]"}], "]"}]}], ";", 
+         "\[IndentingNewLine]", 
          RowBox[{"If", "[", 
           RowBox[{
            RowBox[{"inp", "==", "\"\<y\>\""}], ",", "\[IndentingNewLine]", 
@@ -5440,8 +4896,8 @@ Cell[BoxData[
                 RowBox[{
                  RowBox[{"lowerbound", "[", 
                   RowBox[{"[", "fixedparameternumber", "]"}], "]"}], "-", 
-                 "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-              "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                 "smalldifferential"}]}], "//", "Evaluate"}], 
+              ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
           "\[IndentingNewLine]", 
           RowBox[{"AppendTo", "[", 
            RowBox[{"equationsaux", ",", 
@@ -5456,8 +4912,8 @@ Cell[BoxData[
                 RowBox[{
                  RowBox[{"upperbound", "[", 
                   RowBox[{"[", "fixedparameternumber", "]"}], "]"}], "+", 
-                 "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-              "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                 "smalldifferential"}]}], "//", "Evaluate"}], 
+              ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
           "\[IndentingNewLine]", 
           RowBox[{"AppendTo", "[", 
            RowBox[{"equationsaux", ",", 
@@ -5472,8 +4928,8 @@ Cell[BoxData[
                 RowBox[{
                  RowBox[{"lowerbound", "[", 
                   RowBox[{"[", "anotherparameter1", "]"}], "]"}], "-", 
-                 "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-              "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                 "smalldifferential"}]}], "//", "Evaluate"}], 
+              ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
           "\[IndentingNewLine]", 
           RowBox[{"AppendTo", "[", 
            RowBox[{"equationsaux", ",", 
@@ -5488,8 +4944,8 @@ Cell[BoxData[
                 RowBox[{
                  RowBox[{"upperbound", "[", 
                   RowBox[{"[", "anotherparameter1", "]"}], "]"}], "+", 
-                 "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-              "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                 "smalldifferential"}]}], "//", "Evaluate"}], 
+              ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
           "\[IndentingNewLine]", 
           RowBox[{"AppendTo", "[", 
            RowBox[{"equationsaux", ",", 
@@ -5504,8 +4960,8 @@ Cell[BoxData[
                 RowBox[{
                  RowBox[{"lowerbound", "[", 
                   RowBox[{"[", "anotherparameter2", "]"}], "]"}], "-", 
-                 "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-              "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                 "smalldifferential"}]}], "//", "Evaluate"}], 
+              ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
           "\[IndentingNewLine]", 
           RowBox[{"AppendTo", "[", 
            RowBox[{"equationsaux", ",", 
@@ -5520,8 +4976,8 @@ Cell[BoxData[
                 RowBox[{
                  RowBox[{"upperbound", "[", 
                   RowBox[{"[", "anotherparameter2", "]"}], "]"}], "+", 
-                 "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-              "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                 "smalldifferential"}]}], "//", "Evaluate"}], 
+              ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
           "\[IndentingNewLine]", 
           RowBox[{"sol", "=", 
            RowBox[{"NDSolve", "[", 
@@ -5530,9 +4986,10 @@ Cell[BoxData[
               RowBox[{"time", ",", "initialt", ",", "finalt"}], "}"}], ",", 
              RowBox[{"Method", "->", 
               RowBox[{"{", 
-               RowBox[{
-               "\"\<EquationSimplification\>\"", "->", "\"\<Residual\>\""}], 
-               "}"}]}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+               
+               RowBox[{"\"\<EquationSimplification\>\"", 
+                "->", "\"\<Residual\>\""}], "}"}]}]}], "]"}]}], ";", 
+          "\[IndentingNewLine]", 
           RowBox[{"If", "[", 
            RowBox[{
             RowBox[{
@@ -5606,8 +5063,8 @@ curve\>\"", "}"}], "]"}], ",", "\"\<Output\>\""}], "]"}]}], "]"}], ";"}]}],
    3.8968827131324115`*^9}, {3.8968827559334416`*^9, 3.896882764016041*^9}, {
    3.896891855032193*^9, 3.8968918554143333`*^9}, {3.8968924543756795`*^9, 
    3.8968924833284225`*^9}, {3.8968925588303194`*^9, 3.8968925911742887`*^9}, 
-   3.896892960416363*^9},
- CellLabel->"In[70]:=",ExpressionUUID->"b8150510-4aa6-4710-af7d-a3857f48b73d"]
+   3.896892960416363*^9, 3.993052565174795*^9},
+ CellLabel->"In[77]:=",ExpressionUUID->"b8150510-4aa6-4710-af7d-a3857f48b73d"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -5643,16 +5100,16 @@ Cell[BoxData[
     RowBox[{"If", "[", 
      RowBox[{
       RowBox[{
-      "FileExistsQ", "[", 
-       "\"\<Extra Turing curves in codimension-two bifurcation \
+      "FileExistsQ", 
+       "[", "\"\<Extra Turing curves in codimension-two bifurcation \
 diagram.txt\>\"", "]"}], ",", "\[IndentingNewLine]", 
       RowBox[{
        RowBox[{"howmanyturing", "=", 
         RowBox[{"Length", "@", 
          RowBox[{"ReadList", "[", 
-          RowBox[{
-          "\"\<Extra Turing curves in codimension-two bifurcation diagram.txt\
-\>\"", ",", 
+          
+          RowBox[{"\"\<Extra Turing curves in codimension-two bifurcation \
+diagram.txt\>\"", ",", 
            RowBox[{"null", "@", "String"}], ",", 
            RowBox[{"NullRecords", "->", "True"}]}], "]"}]}]}], ";"}], 
       "\[IndentingNewLine]", ",", "\[IndentingNewLine]", 
@@ -5673,21 +5130,19 @@ diagram.txt\>\"", "]"}], ",", "\[IndentingNewLine]",
       RowBox[{
        RowBox[{"aux", "=", 
         RowBox[{
-        "ReadLine", "[", 
-         "\"\<Extra Turing curves in codimension-two bifurcation \
+        "ReadLine", 
+         "[", "\"\<Extra Turing curves in codimension-two bifurcation \
 diagram.txt\>\"", "]"}]}], ";", "\[IndentingNewLine]", 
        RowBox[{"AppendTo", "[", 
         RowBox[{"fixedparametervalues", ",", 
          RowBox[{
           RowBox[{"par", "[", 
            RowBox[{"[", "fixedparameternumber", "]"}], "]"}], "->", 
-          RowBox[{"ToExpression", "[", 
-           RowBox[{"aux", ",", "TeXForm"}], "]"}]}]}], "]"}], ";"}]}], 
+          RowBox[{"ToExpression", "[", "aux", "]"}]}]}], "]"}], ";"}]}], 
      "\[IndentingNewLine]", "]"}], ";", "\[IndentingNewLine]", 
     RowBox[{
-    "Close", "[", 
-     "\"\<Extra Turing curves in codimension-two bifurcation diagram.txt\>\"",
-      "]"}], ";", "\[IndentingNewLine]", 
+    "Close", "[", "\"\<Extra Turing curves in codimension-two bifurcation \
+diagram.txt\>\"", "]"}], ";", "\[IndentingNewLine]", 
     RowBox[{"For", "[", 
      RowBox[{
       RowBox[{"turingnumber", "=", "1"}], ",", 
@@ -5968,8 +5423,8 @@ diagram.txt\>\"", "]"}]}], ";", "\[IndentingNewLine]",
             RowBox[{"[", "equationnumber", "]"}], "]"}], "==", "0"}], ",", 
           RowBox[{"{", 
            RowBox[{"equationnumber", ",", 
-            RowBox[{"Length", "[", "equations", "]"}]}], "}"}]}], "]"}]}], 
-       ";", "\[IndentingNewLine]", 
+            RowBox[{"Length", "[", "equations", "]"}]}], "}"}]}], "]"}]}], ";",
+        "\[IndentingNewLine]", 
        RowBox[{"initialvalues", "=", 
         RowBox[{"initialconditions", "[", 
          RowBox[{"[", "bifnum", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
@@ -6061,12 +5516,12 @@ diagram.txt\>\"", "]"}]}], ";", "\[IndentingNewLine]",
                 RowBox[{
                  RowBox[{"par", "[", 
                   RowBox[{"[", "anotherparameter1", "]"}], "]"}], "[", "time",
-                  "]"}], "==", 
+                  "]"}], "<", 
                 RowBox[{
                  RowBox[{"lowerbound", "[", 
                   RowBox[{"[", "anotherparameter1", "]"}], "]"}], "-", 
-                 "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-              "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                 "smalldifferential"}]}], "//", "Evaluate"}], 
+              ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
           "\[IndentingNewLine]", 
           RowBox[{"AppendTo", "[", 
            RowBox[{"equationsaux", ",", 
@@ -6077,12 +5532,12 @@ diagram.txt\>\"", "]"}]}], ";", "\[IndentingNewLine]",
                 RowBox[{
                  RowBox[{"par", "[", 
                   RowBox[{"[", "anotherparameter1", "]"}], "]"}], "[", "time",
-                  "]"}], "==", 
+                  "]"}], ">", 
                 RowBox[{
                  RowBox[{"upperbound", "[", 
                   RowBox[{"[", "anotherparameter1", "]"}], "]"}], "+", 
-                 "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-              "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                 "smalldifferential"}]}], "//", "Evaluate"}], 
+              ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
           "\[IndentingNewLine]", 
           RowBox[{"AppendTo", "[", 
            RowBox[{"equationsaux", ",", 
@@ -6093,12 +5548,12 @@ diagram.txt\>\"", "]"}]}], ";", "\[IndentingNewLine]",
                 RowBox[{
                  RowBox[{"par", "[", 
                   RowBox[{"[", "anotherparameter2", "]"}], "]"}], "[", "time",
-                  "]"}], "==", 
+                  "]"}], "<", 
                 RowBox[{
                  RowBox[{"lowerbound", "[", 
                   RowBox[{"[", "anotherparameter2", "]"}], "]"}], "-", 
-                 "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-              "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                 "smalldifferential"}]}], "//", "Evaluate"}], 
+              ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
           "\[IndentingNewLine]", 
           RowBox[{"AppendTo", "[", 
            RowBox[{"equationsaux", ",", 
@@ -6109,12 +5564,12 @@ diagram.txt\>\"", "]"}]}], ";", "\[IndentingNewLine]",
                 RowBox[{
                  RowBox[{"par", "[", 
                   RowBox[{"[", "anotherparameter2", "]"}], "]"}], "[", "time",
-                  "]"}], "==", 
+                  "]"}], ">", 
                 RowBox[{
                  RowBox[{"upperbound", "[", 
                   RowBox[{"[", "anotherparameter2", "]"}], "]"}], "+", 
-                 "smalldifferential"}]}], "//", "Evaluate"}], ",", 
-              "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
+                 "smalldifferential"}]}], "//", "Evaluate"}], 
+              ",", "\"\<StopIntegration\>\""}], "]"}]}], "]"}], ";", 
           "\[IndentingNewLine]", 
           RowBox[{"sol", "=", 
            RowBox[{"NDSolve", "[", 
@@ -6123,9 +5578,10 @@ diagram.txt\>\"", "]"}]}], ";", "\[IndentingNewLine]",
               RowBox[{"time", ",", "initialt", ",", "finalt"}], "}"}], ",", 
              RowBox[{"Method", "->", 
               RowBox[{"{", 
-               RowBox[{
-               "\"\<EquationSimplification\>\"", "->", "\"\<Residual\>\""}], 
-               "}"}]}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+               
+               RowBox[{"\"\<EquationSimplification\>\"", 
+                "->", "\"\<Residual\>\""}], "}"}]}]}], "]"}]}], ";", 
+          "\[IndentingNewLine]", 
           RowBox[{"If", "[", 
            RowBox[{
             RowBox[{
@@ -6170,8 +5626,9 @@ diagram.txt\>\"", "]"}]}], ";", "\[IndentingNewLine]",
    3.8694250880153723`*^9}, {3.8694358455499463`*^9, 3.86943588424797*^9}, {
    3.8739109379794726`*^9, 3.873910957133812*^9}, 3.883063083196973*^9, {
    3.8830631916679516`*^9, 3.883063207527285*^9}, {3.8968828183096647`*^9, 
-   3.8968828510462017`*^9}, {3.896898538046218*^9, 3.8968986051269712`*^9}},
- CellLabel->"In[71]:=",ExpressionUUID->"b5767154-72ac-4193-ae3b-769f8643c433"]
+   3.8968828510462017`*^9}, {3.896898538046218*^9, 3.8968986051269712`*^9}, {
+   3.9930474781763783`*^9, 3.9930475090599346`*^9}},
+ CellLabel->"In[78]:=",ExpressionUUID->"b5767154-72ac-4193-ae3b-769f8643c433"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -6222,8 +5679,7 @@ Cell[BoxData[
               RowBox[{"par", "[", 
                RowBox[{"[", "3", "]"}], "]"}]}], "}"}], "/.", 
             RowBox[{"initialconditions", "[", 
-             RowBox[{"[", "bifnum", "]"}], "]"}]}], "]"}]}], "}"}], "]"}], 
-       ",", 
+             RowBox[{"[", "bifnum", "]"}], "]"}]}], "]"}]}], "}"}], "]"}], ",", 
        RowBox[{"{", 
         RowBox[{"bifnum", ",", 
          RowBox[{"Length", "[", "initialconditions", "]"}]}], "}"}]}], 
@@ -6302,7 +5758,60 @@ Cell[BoxData[
                RowBox[{
                 RowBox[{
                  RowBox[{
-                  RowBox[{"C3", "/.", "fixedpar3"}], "/.", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"C3", "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W02NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W02NFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "W22NF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"W22NFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "phiNF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"phiNFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.", 
+                    RowBox[{"Table", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"ToExpression", "[", 
+                    RowBox[{
+                    RowBox[{"ToString", "[", "psiNF", "]"}], " ", "<>", " ", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"coordnum", "-", "1"}], "]"}]}], "]"}], "->", 
+                    RowBox[{"psiNFeval", "[", 
+                    RowBox[{"[", "coordnum", "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"coordnum", ",", "nvar"}], "}"}]}], "]"}]}], "/.",
+                    "fixedpar3"}], "/.", 
                   RowBox[{
                    RowBox[{"par", "[", 
                     RowBox[{"[", "1", "]"}], "]"}], "->", 
@@ -6805,8 +6314,7 @@ Cell[BoxData[
             RowBox[{"ToString", "[", 
              RowBox[{"newparam2", ",", "StandardForm"}], "]"}], ",", 
             RowBox[{"ToString", "[", 
-             RowBox[{"newparam3", ",", "StandardForm"}], "]"}]}], "}"}]}], 
-         ",", 
+             RowBox[{"newparam3", ",", "StandardForm"}], "]"}]}], "}"}]}], ",", 
          RowBox[{"RotateLabel", "->", "False"}], ",", 
          RowBox[{"AxesStyle", "->", 
           RowBox[{"Directive", "[", 
@@ -6827,8 +6335,7 @@ Cell[BoxData[
             RowBox[{"ToString", "[", 
              RowBox[{"newparam2", ",", "StandardForm"}], "]"}], ",", 
             RowBox[{"ToString", "[", 
-             RowBox[{"newparam3", ",", "StandardForm"}], "]"}]}], "}"}]}], 
-         ",", 
+             RowBox[{"newparam3", ",", "StandardForm"}], "]"}]}], "}"}]}], ",", 
          RowBox[{"RotateLabel", "->", "False"}], ",", 
          RowBox[{"AxesStyle", "->", 
           RowBox[{"Directive", "[", 
@@ -6846,16 +6353,17 @@ Cell[BoxData[
   3.8739110150345964`*^9}, {3.883058720883506*^9, 3.8830588013809566`*^9}, {
   3.8830645274201555`*^9, 3.8830645562999554`*^9}, {3.8968835504267435`*^9, 
   3.896883565854916*^9}, {3.896883602685253*^9, 3.8968836247940626`*^9}, {
-  3.896898645933807*^9, 3.896898663397427*^9}},
- CellLabel->"In[72]:=",ExpressionUUID->"12e3224d-85ea-4077-a7a5-67b3f4f96a04"]
+  3.896898645933807*^9, 3.896898663397427*^9}, {3.9930475513541355`*^9, 
+  3.993047612057379*^9}},
+ CellLabel->"In[79]:=",ExpressionUUID->"12e3224d-85ea-4077-a7a5-67b3f4f96a04"]
 }, Closed]]
 },
-WindowSize->{1428., 735.75},
-WindowMargins->{{-6, Automatic}, {Automatic, -6}},
+WindowSize->{1141.2, 640.8},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
 TaggingRules->{
  "WelcomeScreenSettings" -> {"FEStarting" -> False}, "TryRealOnly" -> False},
 Magnification:>1.4 Inherited,
-FrontEndVersion->"13.3 for Microsoft Windows (64-bit) (July 24, 2023)",
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (May 19, 2026)",
 StyleDefinitions->"Default.nb",
 ExpressionUUID->"fedd186e-0433-4b8f-bc48-17a0a3d40abe"
 ]
@@ -6871,74 +6379,68 @@ CellTagsIndex->{}
 (*NotebookFileOutline
 Notebook[{
 Cell[CellGroupData[{
-Cell[580, 22, 163, 3, 136, "Title",ExpressionUUID->"77f8df86-6a9f-4879-bc32-9275d4face24"],
-Cell[746, 27, 234, 6, 48, "Text",ExpressionUUID->"45326316-4145-432f-89a9-747b68a3aa30"],
-Cell[983, 35, 179, 3, 39, "Input",ExpressionUUID->"2932a2ed-eea1-4963-8632-1e3547b3c238"]
+Cell[576, 22, 163, 3, 172, "Title",ExpressionUUID->"77f8df86-6a9f-4879-bc32-9275d4face24"],
+Cell[742, 27, 234, 6, 70, "Text",ExpressionUUID->"45326316-4145-432f-89a9-747b68a3aa30"],
+Cell[979, 35, 245, 4, 70, "Input",ExpressionUUID->"2932a2ed-eea1-4963-8632-1e3547b3c238"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[1199, 43, 263, 4, 98, "Title",ExpressionUUID->"656e802e-4c40-491b-94a5-e18c034cec54"],
-Cell[1465, 49, 661, 20, 48, "Text",ExpressionUUID->"333e06fd-bda8-481a-a7ae-e2bc0b510fa7"],
-Cell[2129, 71, 10685, 228, 1185, "Input",ExpressionUUID->"165428b9-478f-4fca-b265-766d7de2d9aa"]
+Cell[1261, 44, 214, 4, 97, "Title",ExpressionUUID->"cfb7ff55-9e3e-44eb-b010-aa12f359418b"],
+Cell[1478, 50, 393, 8, 70, "Text",ExpressionUUID->"603c7a43-6c76-4990-b1b0-a51d7a961bc4"],
+Cell[1874, 60, 8266, 197, 70, "Input",ExpressionUUID->"e355d9ee-cf66-4ea3-b37b-80019a7b1bbf"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[12851, 304, 214, 4, 98, "Title",ExpressionUUID->"cfb7ff55-9e3e-44eb-b010-aa12f359418b"],
-Cell[13068, 310, 393, 8, 79, "Text",ExpressionUUID->"603c7a43-6c76-4990-b1b0-a51d7a961bc4"],
-Cell[CellGroupData[{
-Cell[13486, 322, 8469, 206, 1478, "Input",ExpressionUUID->"e355d9ee-cf66-4ea3-b37b-80019a7b1bbf"],
-Cell[21958, 530, 664, 10, 70, "Print",ExpressionUUID->"7f4d52c9-86c4-42d5-b902-ac1732ce317e"]
-}, Open  ]]
+Cell[10177, 262, 293, 4, 181, "Title",ExpressionUUID->"6b1368fc-8535-487b-a757-1df89674a1ae"],
+Cell[10473, 268, 313, 7, 70, "Text",ExpressionUUID->"7f370b43-db6a-4899-9799-13d0f3292753"],
+Cell[10789, 277, 12790, 278, 70, "Input",ExpressionUUID->"47b09d0b-e895-4096-b07a-c4c7a19e5112"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[22671, 546, 293, 4, 98, "Title",ExpressionUUID->"6b1368fc-8535-487b-a757-1df89674a1ae"],
-Cell[22967, 552, 313, 7, 79, "Text",ExpressionUUID->"7f370b43-db6a-4899-9799-13d0f3292753"],
-Cell[23283, 561, 18579, 433, 2944, "Input",ExpressionUUID->"47b09d0b-e895-4096-b07a-c4c7a19e5112"]
+Cell[23616, 560, 244, 4, 181, "Title",ExpressionUUID->"a4bdec2e-f6d4-4657-b8b4-76183b2ecf81"],
+Cell[23863, 566, 297, 6, 77, "Text",ExpressionUUID->"b5477da1-e976-4ef3-9e69-45d9f3b72aeb"],
+Cell[24163, 574, 5409, 123, 785, "Input",ExpressionUUID->"47f29af5-90a6-416b-851b-bc0d861fff99"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[41899, 999, 244, 4, 98, "Title",ExpressionUUID->"a4bdec2e-f6d4-4657-b8b4-76183b2ecf81"],
-Cell[42146, 1005, 297, 6, 48, "Text",ExpressionUUID->"b5477da1-e976-4ef3-9e69-45d9f3b72aeb"],
-Cell[42446, 1013, 5464, 127, 786, "Input",ExpressionUUID->"47f29af5-90a6-416b-851b-bc0d861fff99"]
+Cell[29609, 702, 413, 6, 97, "Title",ExpressionUUID->"ea7c5508-ed79-43b1-a153-1c2fd0b76f5b"],
+Cell[30025, 710, 1024, 16, 70, "Text",ExpressionUUID->"5fec1db2-68c6-4b57-89c4-f85a05da35a1"],
+Cell[31052, 728, 68566, 1459, 70, "Input",ExpressionUUID->"9919ef6e-2978-4802-bd05-8061f7920bda"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[47947, 1145, 413, 6, 98, "Title",ExpressionUUID->"ea7c5508-ed79-43b1-a153-1c2fd0b76f5b"],
-Cell[48363, 1153, 1024, 16, 172, "Text",ExpressionUUID->"5fec1db2-68c6-4b57-89c4-f85a05da35a1"],
-Cell[49390, 1171, 68412, 1472, 4010, "Input",ExpressionUUID->"9919ef6e-2978-4802-bd05-8061f7920bda"]
+Cell[99655, 2192, 216, 4, 97, "Title",ExpressionUUID->"4684d111-706c-433d-8a4b-d34dca57b6d5"],
+Cell[99874, 2198, 323, 7, 70, "Text",ExpressionUUID->"c28fe9c7-075c-4be0-a77a-35b2a8d3cfa8"],
+Cell[100200, 2207, 3035, 71, 70, "Input",ExpressionUUID->"e502312f-1ef8-470b-9311-ad61bfb6028a"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[117839, 2648, 216, 4, 98, "Title",ExpressionUUID->"4684d111-706c-433d-8a4b-d34dca57b6d5"],
-Cell[118058, 2654, 323, 7, 48, "Text",ExpressionUUID->"c28fe9c7-075c-4be0-a77a-35b2a8d3cfa8"],
-Cell[118384, 2663, 2993, 70, 519, "Input",ExpressionUUID->"e502312f-1ef8-470b-9311-ad61bfb6028a"]
+Cell[103272, 2283, 378, 5, 181, "Title",ExpressionUUID->"741eb1d1-ecb6-4601-bec9-e01c0e2cd7d8"],
+Cell[103653, 2290, 1061, 26, 70, "Text",ExpressionUUID->"4471743e-7c28-41e1-9073-41bf3f51418a"],
+Cell[104717, 2318, 61205, 1213, 70, "Input",ExpressionUUID->"fb8b154a-015f-45ba-964e-1aa654390a6e"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[121414, 2738, 378, 5, 98, "Title",ExpressionUUID->"741eb1d1-ecb6-4601-bec9-e01c0e2cd7d8"],
-Cell[121795, 2745, 1061, 26, 110, "Text",ExpressionUUID->"4471743e-7c28-41e1-9073-41bf3f51418a"],
-Cell[122859, 2773, 69637, 1399, 3727, "Input",ExpressionUUID->"fb8b154a-015f-45ba-964e-1aa654390a6e"]
+Cell[165959, 3536, 270, 4, 97, "Title",ExpressionUUID->"335983e1-ddfc-4628-a13f-400ae567ecbb"],
+Cell[166232, 3542, 1234, 31, 70, "Text",ExpressionUUID->"c3a28e72-11cc-4488-b25f-12fc8d97dce5"],
+Cell[167469, 3575, 32375, 647, 70, "Input",ExpressionUUID->"7f0bdfc8-c8b7-4f06-9635-3f6fa686187c"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[192533, 4177, 270, 4, 98, "Title",ExpressionUUID->"335983e1-ddfc-4628-a13f-400ae567ecbb"],
-Cell[192806, 4183, 1234, 31, 141, "Text",ExpressionUUID->"c3a28e72-11cc-4488-b25f-12fc8d97dce5"],
-Cell[194043, 4216, 29784, 595, 1452, "Input",ExpressionUUID->"7f0bdfc8-c8b7-4f06-9635-3f6fa686187c"]
+Cell[199881, 4227, 426, 7, 181, "Title",ExpressionUUID->"22396d79-1554-4bd1-b57b-3637995f26e1"],
+Cell[200310, 4236, 210, 6, 47, "Text",ExpressionUUID->"1d798801-9506-4883-bd0a-503a8c94ea1e"],
+Cell[200523, 4244, 8630, 195, 1371, "Input",ExpressionUUID->"8e231fa1-823f-4b7e-9741-54fb6726aef5"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[223864, 4816, 426, 7, 183, "Title",ExpressionUUID->"22396d79-1554-4bd1-b57b-3637995f26e1"],
-Cell[224293, 4825, 210, 6, 48, "Text",ExpressionUUID->"1d798801-9506-4883-bd0a-503a8c94ea1e"],
-Cell[224506, 4833, 8763, 202, 1425, "Input",ExpressionUUID->"8e231fa1-823f-4b7e-9741-54fb6726aef5"]
+Cell[209190, 4444, 228, 4, 97, "Title",ExpressionUUID->"721b3d26-65f5-48dc-83bc-d60458e19cf1"],
+Cell[209421, 4450, 690, 15, 70, "Text",ExpressionUUID->"4e47a1b0-2e23-44ed-9899-bb6d3e49b736"],
+Cell[210114, 4467, 24725, 599, 70, "Input",ExpressionUUID->"b8150510-4aa6-4710-af7d-a3857f48b73d"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[233306, 5040, 228, 4, 98, "Title",ExpressionUUID->"721b3d26-65f5-48dc-83bc-d60458e19cf1"],
-Cell[233537, 5046, 690, 15, 110, "Text",ExpressionUUID->"4e47a1b0-2e23-44ed-9899-bb6d3e49b736"],
-Cell[234230, 5063, 22326, 546, 2154, "Input",ExpressionUUID->"b8150510-4aa6-4710-af7d-a3857f48b73d"]
+Cell[234876, 5071, 227, 4, 97, "Title",ExpressionUUID->"93eb3777-1d8e-484c-a587-8a12b89e2186"],
+Cell[235106, 5077, 406, 8, 70, "Text",ExpressionUUID->"21bfde7a-2c5c-4a92-a9b1-7fda07677624"],
+Cell[235515, 5087, 23023, 543, 70, "Input",ExpressionUUID->"b5767154-72ac-4193-ae3b-769f8643c433"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[256593, 5614, 227, 4, 98, "Title",ExpressionUUID->"93eb3777-1d8e-484c-a587-8a12b89e2186"],
-Cell[256823, 5620, 406, 8, 79, "Text",ExpressionUUID->"21bfde7a-2c5c-4a92-a9b1-7fda07677624"],
-Cell[257232, 5630, 23009, 543, 2275, "Input",ExpressionUUID->"b5767154-72ac-4193-ae3b-769f8643c433"]
-}, Closed]],
-Cell[CellGroupData[{
-Cell[280278, 6178, 444, 6, 98, "Title",ExpressionUUID->"5fc239ca-55da-4460-b950-7fe88eed2c81"],
-Cell[280725, 6186, 556, 9, 110, "Text",ExpressionUUID->"bcdfdd1b-45dc-4092-8222-9834319362c1"],
-Cell[281284, 6197, 28346, 652, 1878, "Input",ExpressionUUID->"12e3224d-85ea-4077-a7a5-67b3f4f96a04"]
+Cell[258575, 5635, 444, 6, 181, "Title",ExpressionUUID->"5fc239ca-55da-4460-b950-7fe88eed2c81"],
+Cell[259022, 5643, 556, 9, 70, "Text",ExpressionUUID->"bcdfdd1b-45dc-4092-8222-9834319362c1"],
+Cell[259581, 5654, 30932, 703, 70, "Input",ExpressionUUID->"12e3224d-85ea-4077-a7a5-67b3f4f96a04"]
 }, Closed]]
 }
 ]
 *)
+
+(* End of internal cache information *)
 

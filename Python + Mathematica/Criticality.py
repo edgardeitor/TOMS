@@ -6,13 +6,15 @@ import shutil
 import math
 from sys import exit
 from sympy import *
+from sympy.printing.mathematica import mathematica_code
 init_printing()
 from sympy.solvers import solve
 from mpmath import findroot
 
 '''The script runs the file 'name_of_model.py'.'''
 
-modelname = input('Enter the name of the system you would like to analyze: ')
+modelname = 'Konishi with codimension-two curve'
+# input('Enter the name of the system you would like to analyze: ')
 
 if not os.path.isdir(modelname):
     print('The directory of that system was not found. Create it first and place ' + 
@@ -47,15 +49,16 @@ except:
     print('Variables were not provided')
     exit()
 
-
 for varnum in range(nvar):
     try:
         exec(var[varnum] + ' = symbols(var[varnum], real=True)')
-        var[varnum]=eval(var[varnum])
+        var[varnum] = eval(var[varnum])
     except:
         print('The script could not define ' + (var[varnum]) + ' as a variable')
         exit()
-    file.write(latex(var[varnum]) + '\n')
+    file.write(mathematica_code(var[varnum]) + '\n')
+    
+file.close()
     
 '''The script defines the parameters as symbols in sympy.'''
 
@@ -115,11 +118,11 @@ for functionnumber in range(nvar):
 
 kinetics = Matrix(kinetics)
 
-'''The script writes the list of kinetics functions in LaTeX in a text file.'''
+'''The script writes the list of kinetics functions in mathematica_code in a text file.'''
 
 file = open('Kinetics.txt','w')
 for functionnumber in range(nvar):
-    file.write(latex(kinetics[functionnumber]) + '\n')
+    file.write(mathematica_code(kinetics[functionnumber]) + '\n')
 file.close()
 
 jacobianmat = kinetics.jacobian(var)
@@ -187,7 +190,7 @@ elif isinstance(eq,list) and len(eq)==1:
 
 '''The script defines symbols and standard matrices that will be used to find C3.'''
 
-muNF = symbols('mu_NF')
+muNF = symbols('muNF')
 
 eigval = symbols('eigval', real=True)
 
@@ -254,13 +257,13 @@ if eq!=[]:
 '''The script saves the functions to find a bifurcation into text files.'''
     
 file = open('Determinant of the Jacobian matrix.txt', 'w')
-file.write(latex(jacobianmatdet))
+file.write(mathematica_code(jacobianmatdet))
 file.close()
 file = open('Derivative of the Determinant.txt', 'w')
-file.write(latex(determinantderivative))
+file.write(mathematica_code(determinantderivative))
 file.close()
 file = open("Non-zero variable.txt", 'w')
-file.write(latex(nonzero))
+file.write(mathematica_code(nonzero))
 file.close()
 
 # Normal form
@@ -447,19 +450,19 @@ if crosscoef=='y':
         
         # for varnum in range(nvar):
         #     if varnum<nvar - 1:
-        #         file.write(latex(phiNF.actualcoord[varnum]) + ',')
+        #         file.write(mathematica_code(phiNF.actualcoord[varnum]) + ',')
         #     else:
-        #         file.write(latex(phiNF.actualcoord[varnum]) + '\n')
+        #         file.write(mathematica_code(phiNF.actualcoord[varnum]) + '\n')
         # for varnum in range(nvar):
         #     if varnum<nvar - 1:
-        #         file.write(latex(psiNF.actualcoord[varnum]) + ',')
+        #         file.write(mathematica_code(psiNF.actualcoord[varnum]) + ',')
         #     else:
-        #         file.write(latex(psiNF.actualcoord[varnum]))
+        #         file.write(mathematica_code(psiNF.actualcoord[varnum]))
         # file.close()
         
         file = open('To get cross-order coefficient.txt', 'w')
-        file.write(latex(crosspar) + '\n')
-        file.write(latex(pre_C11))
+        file.write(mathematica_code(crosspar) + '\n')
+        file.write(mathematica_code(pre_C11))
         file.close()
     except:
         print('The parameter crosspar is not a parameter of the system.')
@@ -581,7 +584,7 @@ if fifthcoef=='y':
 C3 = simplify(C3)
 
 file = open('Third-order coefficient.txt', 'w')
-file.write(latex(C3))
+file.write(mathematica_code(C3))
 file.close()
 
 file = open('Vectors.txt', 'w')
@@ -607,7 +610,7 @@ if fifthcoef=='y':
     file.close()
     
     file = open('Fifth-order coefficient.txt','w')
-    file.write(latex(C5))
+    file.write(mathematica_code(C5))
     file.close()
     
     print('The fifth-order coefficient was computed and saved into a text file.')
@@ -677,15 +680,15 @@ if alphaval=='y' and fifthcoef=='y':
     # alpha3 = alpha3.subs(psiNF_eval)
     
     file = open('alpha1.txt', 'w')
-    file.write(latex(alpha1))
+    file.write(mathematica_code(alpha1))
     file.close()
     
     file = open('alpha2.txt', 'w')
-    file.write(latex(alpha2))
+    file.write(mathematica_code(alpha2))
     file.close()
     
     file = open('alpha3.txt', 'w')
-    file.write(latex(alpha3))
+    file.write(mathematica_code(alpha3))
     file.close()
     
 file = open('Find codimension-two bifurcation points.txt','w')
@@ -714,11 +717,11 @@ if plot2d=='y':
             if isinstance(lines_to_search[key],list):
                 for initialsolnum in range(len(lines_to_search[key])):
                     if isfloat(str(lines_to_search[key][initialsolnum])):
-                        file.write(latex(eval(key)) + ',' + 
-                                   latex(eval(str(lines_to_search[key][initialsolnum]))) + '\n')
+                        file.write(mathematica_code(eval(key)) + ',' + 
+                                   mathematica_code(eval(str(lines_to_search[key][initialsolnum]))) + '\n')
             else:
                 if isfloat(str(lines_to_search[key])):
-                    file.write(latex(eval(key)) + ',' + latex(eval(str(lines_to_search[key]))) + '\n')
+                    file.write(mathematica_code(eval(key)) + ',' + mathematica_code(eval(str(lines_to_search[key]))) + '\n')
                 
         file.close()    
     except:
@@ -738,25 +741,25 @@ if plot2d=='y':
     for key in parameters.keys():
         if key not in parameters_on_axes:
             if key not in parameter_functions.keys():
-                file.write(latex(key) + ',' + latex(parameters[key]) + '\n')
+                file.write(mathematica_code(key) + ',' + mathematica_code(parameters[key]) + '\n')
             else:
-                file.write(latex(key) + ',' + latex(parameter_functions[key]) + '\n')
+                file.write(mathematica_code(key) + ',' + mathematica_code(parameter_functions[key]) + '\n')
             
     file.close()
         
     file = open('Parameters on axes.txt', 'w')
-    file.write(latex(parameters_on_axes[0]) + ',' + latex(intervalx[0]) + ',' + latex(intervalx[1]) + '\n')
-    file.write(latex(parameters_on_axes[1]) + ',' + latex(intervaly[0]) + ',' + latex(intervaly[1]) + '\n')
+    file.write(mathematica_code(parameters_on_axes[0]) + ',' + mathematica_code(intervalx[0]) + ',' + mathematica_code(intervalx[1]) + '\n')
+    file.write(mathematica_code(parameters_on_axes[1]) + ',' + mathematica_code(intervaly[0]) + ',' + mathematica_code(intervaly[1]) + '\n')
     file.close()
 
     try:
         if len(names_of_parameters)==0:
             for parnum in range(2):
-                names_of_parameters[parnum] = latex(parameters_on_axes[parnum])
+                names_of_parameters[parnum] = mathematica_code(parameters_on_axes[parnum])
     except:
         names_of_parameters = parameters_on_axes
         for parnum in range(2):
-            names_of_parameters[parnum] = latex(names_of_parameters[parnum])
+            names_of_parameters[parnum] = mathematica_code(names_of_parameters[parnum])
         
     file = open('Actual names of parameters.txt','w')
     file.write(names_of_parameters[0] + ',' + names_of_parameters[1])
@@ -798,14 +801,14 @@ if plot2d=='y' and plot3d=='y':
     try:
         file = open('Extra Turing curves in codimension-two bifurcation diagram.txt','w')
         for parnum in range(len(extraturing)):
-            file.write(latex(extraturing[parnum]) + '\n')
+            file.write(mathematica_code(extraturing[parnum]) + '\n')
         file.close()
     except:
         pass
             
     try:
         if len(name_of_extra_parameter)==0:
-            name_of_extra_parameter=latex(parameters_on_axes3[extraparnum])
+            name_of_extra_parameter=mathematica_code(parameters_on_axes3[extraparnum])
         counter = 0
         names_of_parameters3=[]
         for parnum in range(3):
@@ -815,7 +818,7 @@ if plot2d=='y' and plot3d=='y':
             else:
                 names_of_parameters3.append(name_of_extra_parameter)
     except:
-        name_of_extra_parameter = latex(parameters_on_axes3[extraparnum])
+        name_of_extra_parameter = mathematica_code(parameters_on_axes3[extraparnum])
         counter = 0
         names_of_parameters3 = []
         for parnum in range(3):
@@ -830,9 +833,9 @@ if plot2d=='y' and plot3d=='y':
     file.close()
     
     file = open('Codimension-two parameters on axes.txt','w')
-    file.write(latex(parameters_on_axes3[0]) + ',' + latex(interval3[0][0]) + ',' + latex(interval3[0][1]) + '\n')
-    file.write(latex(parameters_on_axes3[1]) + ',' + latex(interval3[1][0]) + ',' + latex(interval3[1][1]) + '\n')
-    file.write(latex(parameters_on_axes3[2]) + ',' + latex(interval3[2][0]) + ',' + latex(interval3[2][1]) + '\n')
+    file.write(mathematica_code(parameters_on_axes3[0]) + ',' + mathematica_code(interval3[0][0]) + ',' + mathematica_code(interval3[0][1]) + '\n')
+    file.write(mathematica_code(parameters_on_axes3[1]) + ',' + mathematica_code(interval3[1][0]) + ',' + mathematica_code(interval3[1][1]) + '\n')
+    file.write(mathematica_code(parameters_on_axes3[2]) + ',' + mathematica_code(interval3[2][0]) + ',' + mathematica_code(interval3[2][1]) + '\n')
     file.close()
     
     print('The variables to plot the codimension-two bifurcation diagram in Mathematica were correctly saved')

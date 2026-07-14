@@ -4,13 +4,13 @@ parameters={'a': 0.7591863073854013,
             'd': 0,
             'h': 0,
             'delta':0.07,
-            'h_1':0.5,
-            'h_2':-0.001}
+            'h1':0.5,
+            'h2':-0.001}
 
 var=['u','v']
 
-diffmatrix=[['delta^2', 'h_1'],
-            ['h_2', 1]]
+diffmatrix=[['delta^2', 'h1'],
+            ['h2', 1]]
 
 kinetics=['a - c*u + d*v + u**2*v',
           'b - d*v + h*u - u**2*v']
@@ -39,7 +39,7 @@ alphaval='n'
 
 plot2d='y'
 
-parameters_on_axes=['b','a']
+parameters_on_axes=['b', 'a']
 
 names_of_parameters=[]
 
