@@ -13,8 +13,7 @@ from mpmath import findroot
 
 '''The script runs the file 'name_of_model.py'.'''
 
-modelname = 'Konishi with codimension-two curve'
-# input('Enter the name of the system you would like to analyze: ')
+modelname = input('Enter the name of the system you would like to analyze: ')
 
 if not os.path.isdir(modelname):
     print('The directory of that system was not found. Create it first and place ' + 
