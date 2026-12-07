@@ -134,7 +134,7 @@ kineticsevaluated = kinetics
 kineticsevaluated = kineticsevaluated.subs(parameters)
 eq=solve(kineticsevaluated,var)
 
-# If the script does not find any equilibrium point, it asks you whether you would like to 
+# If the script does not find any equilibrium point, it asks you whether you would like to
 # change a parameter to find it and, if yes, then you must provide a new parameter value.
 
 while eq==[]:
@@ -412,7 +412,7 @@ Tdummycoefmat1 = transpose(coefmat1.dummy)
 
 psiNF.actualcoord[criticalrow] = 1
 
-# The script finds the vector \psi_0^1 that spans the Kernel of the adjoint of the Jacobian matrix.
+# The script finds the vector \psi_1^{[1]} that spans the Kernel of the adjoint of the Jacobian matrix.
 
 auxiliaryterm, = linsolve(Add(Mul(Tdummycoefsubmatrix,Matrix(psiNF.actualcoord).extract(submatrixrows, [0])),
                               Tdummycoefmat1.extract(submatrixcols, [criticalrow])),
@@ -431,7 +431,7 @@ for row in range(nvar):
 
 psiNF_eval = evaluation_dict(psiNF)
 
-# The script gets the third-order oefficient.
+# The script obtains the third-order oefficient.
 
 denominator = hatphiNF.dummy.dot(psiNF.dummy)
 
@@ -477,14 +477,16 @@ if fifthcoef=='y':
         
     negativeRHS.actualcoord = Add(Mul(2, DS_phiW22), TS_phiphiphi)
     
-    W33NF = linearsolver(W33NF, negativeRHS, coefmat3) # The script finds W_3^{[3]}
+    # The script finds W_3^{[3]}
+    
+    W33NF = linearsolver(W33NF, negativeRHS, coefmat3)
     
     W13NF_eval = evaluation_dict(W13NF)
     W33NF_eval = evaluation_dict(W33NF)
     
     print('Third-order ready')
     
-    # The code finds the fourth-order vectors.
+    # The code finds the fourth order vectors.
         
     DS_W02W02 = secondorderapplied(W02NF, W02NF)
     DS_W22W22 = secondorderapplied(W22NF, W22NF)
@@ -561,12 +563,6 @@ if fifthcoef=='y':
         C5 = Add(C5, Mul(Pow(denominator, -1), psiNF.dummy.dot(Mul(-3, C3, hatW13NF.dummy))))
     
     print('The calculation of the fifth-order coefficient has been carried out successfully.')
-    
-# C3 = C3.subs(W02NF_eval)
-# C3 = C3.subs(W22NF_eval)
-
-# C3 = C3.subs(phiNF_eval)
-# C3 = C3.subs(psiNF_eval)
 
 C3 = simplify(C3)
 
