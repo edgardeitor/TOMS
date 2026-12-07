@@ -132,7 +132,7 @@ def fourthorderapplied(u, v, w, r):
     is being applied.
 
     :return: This function returns a vector that represents the fourth order Taylor expansion of f at any point
-    in the directions of u, v, w, r
+    in the directions of u, v, w, r.
     '''
     Q4S = zeros(nvar, 1)
     for counter1 in range(nvar):
