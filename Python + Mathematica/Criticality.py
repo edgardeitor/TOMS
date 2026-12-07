@@ -11,7 +11,7 @@ init_printing()
 from sympy.solvers import solve
 from mpmath import findroot
 
-'''The script runs the file 'name_of_model.py'.'''
+# The script runs the file 'name_of_model.py'.
 
 modelname = input('Enter the name of the system you would like to analyze: ')
 
@@ -30,7 +30,7 @@ except:
     
 nvar = len(var)
 
-'''The script runs the file 'functions.py' '''
+# The script runs the file 'functions.py'.
 
 try:
     exec(open(os.path.dirname(os.path.realpath(__file__)) + '\\functions.py').read())
@@ -40,7 +40,7 @@ except:
 
 file = open('List of Variables.txt', 'w')
 
-'''The script defines the vector of variables as symbols in sympy.'''
+# The script defines the vector of variables as symbols in sympy.
 
 try:
     var
@@ -59,7 +59,7 @@ for varnum in range(nvar):
     
 file.close()
     
-'''The script defines the parameters as symbols in sympy.'''
+# The script defines the parameters as symbols in sympy.
 
 try:
     parameters
@@ -80,7 +80,7 @@ if npar>0:
             exit()
     parameters = newparameters
     
-'''It defines the diffusion matrix as a symbolic matrix in terms of the parameters of the system.'''
+# The script defines the diffusion matrix as a symbolic matrix in terms of the parameters of the system.
     
 try:
     diffmatrix
@@ -100,7 +100,7 @@ diffmatrix = Matrix(diffmatrix)
 
 # Kinetics
 
-'''The script defines the list of kinetics as a symbolic matrix in terms of the parameters of the system.'''
+# The script defines the list of kinetics as a symbolic matrix in terms of the parameters of the system.
 
 try:
     kinetics
@@ -117,7 +117,7 @@ for functionnumber in range(nvar):
 
 kinetics = Matrix(kinetics)
 
-'''The script writes the list of kinetics functions in mathematica_code in a text file.'''
+# The script writes the list of kinetics functions in mathematica_code in a text file.
 
 file = open('Kinetics.txt','w')
 for functionnumber in range(nvar):
@@ -128,14 +128,14 @@ jacobianmat = kinetics.jacobian(var)
 
 # Equilibria
 
-'''The script evaluates the matrix of kinetics and searches for the equilibria at the parameters provided.'''
+# The script evaluates the matrix of kinetics and searches for the equilibria at the parameters provided.
 
 kineticsevaluated = kinetics
 kineticsevaluated = kineticsevaluated.subs(parameters)
 eq=solve(kineticsevaluated,var)
 
-'''If the script does not find any equilibrium point, it asks you whether you would like to 
-change a parameter to find it and, if yes, then you must provide a new parameter value.'''
+# If the script does not find any equilibrium point, it asks you whether you would like to 
+# change a parameter to find it and, if yes, then you must provide a new parameter value.
 
 while eq==[]:
     print('This script could not find a real equilibrium point for the given parameter values shown below: ')
@@ -166,8 +166,8 @@ while eq==[]:
     else:
         break
     
-'''If there is more than one real equilibrium, the script asks you to choose one to analyze.
-If there is only one equilibrium, then the script picks it automatically.'''
+# If there is more than one real equilibrium, the script asks you to choose one to analyze.
+# If there is only one equilibrium, then the script picks it automatically.
 
 if isinstance(eq,list) and len(eq)>1:
     print('Your system has ' + str(len(eq)) + ' real equilibria for the given parameter values given by:')
@@ -187,7 +187,7 @@ elif isinstance(eq,list) and len(eq)==1:
 
 # Turing conditions
 
-'''The script defines symbols and standard matrices that will be used to find C3.'''
+# The script defines symbols and standard matrices that will be used to find C3.
 
 muNF = symbols('muNF')
 
@@ -199,12 +199,12 @@ for counter in range(4):
     else:
         exec(f'coefmat{counter} = matrix("coef{counter}mat", nvar, Add(jacobianmat, Mul(- Pow(counter, 2), muNF, diffmatrix)))')
 
-'''The Jacobian matrix can be complicated algebraically so the script computes the determinant of a
-dummy matrix to simplify the process.'''
+# The Jacobian matrix can be complicated algebraically so the script computes the determinant of a
+# dummy matrix to simplify the process.
 
 jacobianmatdet = coefmat1.dummy.det()
 
-'''The script then replaces the actual entries of the dummy matrix in the expression of the determinant.'''
+# The script then replaces the actual entries of the dummy matrix in the expression of the determinant.
 
 for row in range(nvar):
     for col in range(nvar):
@@ -219,8 +219,8 @@ determinantderivative = diff(jacobianmatdet, muNF)
 determinanteval = jacobianmatdet
 derivativeeval = determinantderivative
 
-'''If the script finds at least one equilibrium, it evaluates the determinant and the Jacobian
-matrix at the parameters provided.'''
+# If the script finds at least one equilibrium, it evaluates the determinant and the Jacobian
+# matrix at the parameters provided.
 
 if eq!=[]:
     for varnum in range(nvar):
@@ -235,9 +235,9 @@ if eq!=[]:
     getout = 0
     ksquared = nan
     
-    '''It checks whether there is a value of \mu that solves both equations
-    that define the Turing bifurcation at the same time. If not, it sets a
-    value of k=1 to continue the calculation'''
+    # It checks whether there is a value of \mu that solves both equations
+    # that define the Turing bifurcation at the same time. If not, it sets a
+    # value of k=1 to continue the calculation.
     
     try:
         mucritical = solve(derivativeeval, muNF)
@@ -253,7 +253,7 @@ if eq!=[]:
     except:
         pass
     
-'''The script saves the functions to find a bifurcation into text files.'''
+# The script saves the functions to find a bifurcation into text files.
     
 file = open('Determinant of the Jacobian matrix.txt', 'w')
 file.write(mathematica_code(jacobianmatdet))
@@ -267,8 +267,8 @@ file.close()
 
 # Normal form
 
-'''The script defines a vector that will be used to find the solutions to all the linear systems
-of equations and finds the derivatives of the kinetics up to order five.'''
+# The script defines a vector that will be used to find the solutions to all the linear systems
+# of equations and finds the derivatives of the kinetics up to order five.
 
 negativeRHS = Vector('negativeRHS')
 
@@ -312,7 +312,7 @@ W24NF = Vector('W24NF')
 
 getout = 0
 
-'''The script looks for an invertible (n-1) x (n-1) submatrix of the Jacobian matrix of the system.'''
+# The script looks for an invertible (n-1) x (n-1) submatrix of the Jacobian matrix of the system.
 
 if eq!=[] and ksquared!=nan:
     for row in range(nvar):
@@ -353,7 +353,7 @@ else:
     
 coefsubmatrix = matrix('dummysubmatrix',nvar-1,invertiblesubmatrix)
 
-'''The script defines the vector \phi_1^1 that spans the kernel of the Jacobian matrix with dummy matrices.'''
+# The script defines the vector \phi_1^{[1]} that spans the kernel of the Jacobian matrix with dummy matrices.
 
 auxiliaryterm, = linsolve(Add(Mul(coefsubmatrix.dummy, Matrix(phiNF.actualcoord).extract(submatrixcols, [0])),
                               coefmat1.dummy.extract(submatrixrows, [criticalcol])),
@@ -364,7 +364,7 @@ phiNF.actualcoord[criticalcol+1:nvar] = auxiliaryterm[criticalcol:nvar-1]
 
 phiNF.actualcoord = Matrix(phiNF.actualcoord)
     
-'''The script replaces the dummy variables by the actual values.'''
+# The script replaces the dummy variables by the actual values.
 
 for row in range(nvar):
     for col in range(nvar):
@@ -372,7 +372,7 @@ for row in range(nvar):
         if row<nvar-1 and col<nvar-1:
             phiNF.actualcoord = phiNF.actualcoord.subs(coefsubmatrix.dummy[row,col],coefsubmatrix.actualcoord[row,col])
 
-'''The script normalizes the \phi_1^1 if requested.'''
+# The script normalizes the \phi_1^{[1]} if requested.
 
 if phiunit=='y':
     phiNF.actualcoord = Mul(Pow(sqrt(phiNF.actualcoord.dot(phiNF.actualcoord)), -1), phiNF.actualcoord)
@@ -385,7 +385,7 @@ phiNF_eval = evaluation_dict(phiNF)
 
 print('First-order ready')
 
-'''The script solves the linear equations to find the second-order vectors.'''
+# The script solves the linear equations to find the second-order vectors.
 
 DS_phiphi = secondorderapplied(phiNF, phiNF)
 
@@ -400,7 +400,7 @@ W22NF_eval = evaluation_dict(W22NF)
         
 print('Second-order ready')
 
-'''The script defines a few terms to find the third-order coefficient.'''
+# The script defines a few terms to find the third-order coefficient.
 
 DS_phiW02 = secondorderapplied(phiNF, W02NF)
 DS_phiW22 = secondorderapplied(phiNF, W22NF)
@@ -412,7 +412,7 @@ Tdummycoefmat1 = transpose(coefmat1.dummy)
 
 psiNF.actualcoord[criticalrow] = 1
 
-'''The script finds the vector \psi_0^1 that spans the Kernel of the adjoint of the Jacobian matrix.'''
+# The script finds the vector \psi_0^1 that spans the Kernel of the adjoint of the Jacobian matrix.
 
 auxiliaryterm, = linsolve(Add(Mul(Tdummycoefsubmatrix,Matrix(psiNF.actualcoord).extract(submatrixrows, [0])),
                               Tdummycoefmat1.extract(submatrixcols, [criticalrow])),
@@ -431,14 +431,14 @@ for row in range(nvar):
 
 psiNF_eval = evaluation_dict(psiNF)
 
-'''The script gets the third-order oefficient.'''
+# The script gets the third-order oefficient.
 
 denominator = hatphiNF.dummy.dot(psiNF.dummy)
 
 C3 = Mul(Pow(denominator, -1), psiNF.dummy.dot(Add(Mul(4, DS_phiW02), Mul(2, DS_phiW22),
                                                    Mul(3, TS_phiphiphi))))
 
-'''The script gets the cross-order coefficient if requested.'''
+# The script gets the cross-order coefficient if requested.
 
 if crosscoef=='y':
     try:            
@@ -447,18 +447,6 @@ if crosscoef=='y':
         pre_C11 = Mul(Pow(hatphiNF.dummy.dot(psiNF.dummy), -1),
                   psiNF.dummy.dot(Mul(Add(jacobianmat, Mul(-1, muNF, diffmatrix)), phiNF.dummy)))
         
-        # for varnum in range(nvar):
-        #     if varnum<nvar - 1:
-        #         file.write(mathematica_code(phiNF.actualcoord[varnum]) + ',')
-        #     else:
-        #         file.write(mathematica_code(phiNF.actualcoord[varnum]) + '\n')
-        # for varnum in range(nvar):
-        #     if varnum<nvar - 1:
-        #         file.write(mathematica_code(psiNF.actualcoord[varnum]) + ',')
-        #     else:
-        #         file.write(mathematica_code(psiNF.actualcoord[varnum]))
-        # file.close()
-        
         file = open('To get cross-order coefficient.txt', 'w')
         file.write(mathematica_code(crosspar) + '\n')
         file.write(mathematica_code(pre_C11))
@@ -466,10 +454,10 @@ if crosscoef=='y':
     except:
         print('The parameter crosspar is not a parameter of the system.')
 
-'''The script continues with the following orders to find C5 if requested.'''
+# The script continues with the following orders to find C5 if requested.
 
 if fifthcoef=='y':
-    '''The script finds W_1^3 using an analogous approach to the one used to find \phi_1^1.'''
+    # The script finds W_1^{[3]} using an analogous approach to the one used to find \phi_1^{[1]}.
     
     negativeRHS.actualcoord = Add(Mul(4, DS_phiW02), Mul(2, DS_phiW22), Mul(3, TS_phiphiphi))
     
@@ -478,7 +466,7 @@ if fifthcoef=='y':
     
     W13NF = critical_linearsolver(W13NF, negativeRHS, criticalcol, coefsubmatrix, submatrixrows, submatrixcols)
     
-    '''The script orthogonalizes W_1^3 with respect to \phi_1^1 if requested.'''
+    # The script orthogonalizes W_1^{[3]} with respect to \phi_1^{[1]} if requested.
     
     if orthogonal=='y':
         if phiunit=='y':
@@ -489,14 +477,14 @@ if fifthcoef=='y':
         
     negativeRHS.actualcoord = Add(Mul(2, DS_phiW22), TS_phiphiphi)
     
-    W33NF = linearsolver(W33NF, negativeRHS, coefmat3) # The script finds W_3^3
+    W33NF = linearsolver(W33NF, negativeRHS, coefmat3) # The script finds W_3^{[3]}
     
     W13NF_eval = evaluation_dict(W13NF)
     W33NF_eval = evaluation_dict(W33NF)
     
     print('Third-order ready')
     
-    '''The code finds the fourth-order vectors.'''
+    # The code finds the fourth-order vectors.
         
     DS_W02W02 = secondorderapplied(W02NF, W02NF)
     DS_W22W22 = secondorderapplied(W22NF, W22NF)
@@ -539,7 +527,7 @@ if fifthcoef=='y':
         
     print('Fourth-order ready')
     
-    '''The script computes C5.'''
+    # The script computes C5.
     
     DS_phiW04 = secondorderapplied(phiNF, W04NF)
     DS_phiW24 = secondorderapplied(phiNF, W24NF)
@@ -621,7 +609,7 @@ if alphaval=='y' and fifthcoef=='y':
     
     negativeRHS.actualcoord = Mul(2, sqrt(muNF), diffmatrix, phiNF.dummy)
     
-    '''The script finds W_{1,2}^3 using an analogous approach to the one used to find \phi_1^1.'''
+    # The script finds W_{1,2}^3 using an analogous approach to the one used to find \phi_1^{[1]}.
     
     W123NF = critical_linearsolver(W123NF, negativeRHS, criticalcol, coefsubmatrix, submatrixrows, submatrixcols)
     
@@ -657,27 +645,6 @@ if alphaval=='y' and fifthcoef=='y':
                                                           Mul(- 2, DS_W22W123), Mul(- 3, TS_phiphiW123),
                                                           Mul(2, sqrt(muNF), diffmatrix, W13NF.dummy))))
     
-    # alpha1 = alpha1.subs(W123NF_eval)
-    # alpha1 = alpha1.subs(phiNF_eval)
-    # alpha1 = alpha1.subs(psiNF_eval)
-    
-    # alpha2 = alpha2.subs(W024NF_eval)
-    # alpha2 = alpha2.subs(W224NF_eval)
-    # alpha2 = alpha2.subs(W13NF_eval)
-    # alpha2 = alpha2.subs(W123NF_eval)
-    # alpha2 = alpha2.subs(W02NF_eval)
-    # alpha2 = alpha2.subs(W22NF_eval)
-    # alpha2 = alpha2.subs(phiNF_eval)
-    # alpha2 = alpha2.subs(psiNF_eval)
-    
-    # alpha3 = alpha3.subs(W024NF_eval)
-    # alpha3 = alpha3.subs(W13NF_eval)
-    # alpha3 = alpha3.subs(W123NF_eval)
-    # alpha3 = alpha3.subs(W02NF_eval)
-    # alpha3 = alpha3.subs(W22NF_eval)
-    # alpha3 = alpha3.subs(phiNF_eval)
-    # alpha3 = alpha3.subs(psiNF_eval)
-    
     file = open('alpha1.txt', 'w')
     file.write(mathematica_code(alpha1))
     file.close()
@@ -698,8 +665,8 @@ except:
     file.write('n')
 file.close()
 
-''' The sript saves text files with all the information required by Mathematica to find and plot
-the bifurcation diagram'''
+# The sript saves text files with all the information required by Mathematica to find and plot
+# the bifurcation diagram.
     
 if plot2d=='y':
     try:
